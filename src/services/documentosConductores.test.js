@@ -15,5 +15,10 @@ test.each(formatosConductores)('reproduce campos, preguntas y cierre del formato
   expect(textos.some((texto) => /^LUN|^DIAS$/.test(texto))).toBe(false);
   expect(doc.setPage).toHaveBeenCalledTimes(paginas);
   expect(textos).toContain(`Página ${paginas} de ${paginas}`);
-  if (formato.exterior) { expect(textos).toContain('EXTERIOR'); expect(textos).toContain('CONCLUSIONES DEL JEFE DE OPERACIONES'); expect(doc.addImage).toHaveBeenCalledWith('exterior', 'JPEG', expect.any(Number), expect.any(Number), 190, expect.any(Number), undefined, 'FAST'); }
+  expect(textos.includes('EXTERIOR')).toBe(Boolean(formato.exterior));
+  expect(textos.includes('CONCLUSIONES DEL JEFE DE OPERACIONES')).toBe(Boolean(formato.exterior));
+  const imagenesExterior = doc.addImage.mock.calls.filter(([imagen]) => imagen === 'exterior');
+  expect(imagenesExterior).toEqual(formato.exterior
+    ? [['exterior', 'JPEG', expect.any(Number), expect.any(Number), 190, expect.any(Number), undefined, 'FAST']]
+    : []);
 });

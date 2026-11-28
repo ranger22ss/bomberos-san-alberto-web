@@ -64,7 +64,8 @@ export function dibujarInformeConductor(doc, imagenes, codigo, formato, cabecera
         const cantidad = Math.min(capacidad, numeroLineas - posicion);
         const alto = Math.max(cantidad * 4.2 + 4, posicion === 0 && numeroLineas <= capacidad ? limite : 0);
         let x = 10; fuente(8.5);
-        lineas.forEach((texto, indice) => {
+        for (let indice = 0; indice < lineas.length; indice += 1) {
+          const texto = lineas[indice];
           doc.rect(x, y, anchos[indice], alto);
           for (let i = 0; i < cantidad; i += 1) {
             const contenido = texto[posicion + i]; if (!contenido) continue;
@@ -73,7 +74,7 @@ export function dibujarInformeConductor(doc, imagenes, codigo, formato, cabecera
             if (fila.subrayado && indice === 0) doc.line(x + 2, base + 0.7, Math.min(x + anchos[indice] - 2, x + 2 + doc.getTextWidth(contenido)), base + 0.7);
           }
           x += anchos[indice];
-        });
+        }
         y += alto; posicion += cantidad;
         if (posicion < numeroLineas) { nuevaPagina(); if (titulos) cabeceraTabla(); }
       }
