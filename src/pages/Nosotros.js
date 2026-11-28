@@ -1,143 +1,189 @@
 import React, { useState, useEffect, useRef } from "react";
+import dianaImage from '../assets/diana.webp';
+import giscelaImage from '../assets/giscela.webp';
 import './Nosotros.css'; // Asegúrate de que esta ruta sea correcta
 
 // Importa tus imágenes aquí
-import maritzaImage from '../assets/barrionuevo.png';
-import joseImage from '../assets/barrionuevo2.png';
-import mauricioImage from '../assets/monroy2.png';
-import angelImage from '../assets/fuentes.png';
-import nathaliaImage from '../assets/monroy3.jpg';
-import javierImage from '../assets/monroy.jpg';
-import ChanagaImage from '../assets/chanaga.png';
-import martinezImage from '../assets/martinez.png';
-import SierraImage from '../assets/sierra.png';
-import VeraImage from '../assets/vera.jpg';
-import MoralesImage from '../assets/morales.jpg';
-import GermanImage from '../assets/german.jpg';
-import JorgeImage from '../assets/jorge.jpg';
-import NavasImage from '../assets/navas.jpg';
+import maritzaImage from '../assets/barrionuevo.webp';
+import joseImage from '../assets/barrionuevo2.webp';
+import mauricioImage from '../assets/monroy2.webp';
+import angelImage from '../assets/fuentes.webp';
+import nathaliaImage from '../assets/monroy3.webp';
+import javierImage from '../assets/monroy.webp';
+import ChanagaImage from '../assets/chanaga.webp';
+import martinezImage from '../assets/martinez.webp';
+import SierraImage from '../assets/sierra.webp';
+import VeraImage from '../assets/vera.webp';
+import MoralesImage from '../assets/morales.webp';
+import GermanImage from '../assets/german.webp';
+import JorgeImage from '../assets/jorge.webp';
+
 
 const equipoCategorizado = {
     "Comandancia": [
         {
-            nombre: "Maritza Barrionuevo Quiñonez",
-            cargo: "Comandante",
-            foto: maritzaImage,
-            biografia: "Líder con más de una década de experiencia, impulsora del crecimiento técnico y humano de la institución desde 2023, ha logrado importantes alianzas estratégicas para el fortalecimiento del cuerpo, destacándose por su visión estratégica y capacidad de gestión.",
-            rangoIcono: "🎖️"
+            "nombre": "Maritza Barrionuevo Quiñonez",
+            "cargo": "Comandante",
+            "foto": maritzaImage,
+            "biografia": "Líder con más de una década de experiencia, impulsora del crecimiento técnico y humano de la institución desde 2023, ha logrado importantes alianzas estratégicas para el fortalecimiento del cuerpo, destacándose por su visión estratégica y capacidad de gestión.",
+            "rangoIcono": "🎖️"
         },
         {
-            nombre: "Ángel Miguel Fuentes Barajas",
-            cargo: "Teniente",
-            foto: angelImage,
-            biografia: "Fundador y pilar fundamental del cuerpo de bomberos, con una dedicación inquebrantable desde 2009. Teniente del cuerpo de bomberos. Posee formación, experiencia y liderazgo institucional. Participa activamente en operaciones y procesos administrativos estratégicos.",
-            rangoIcono: "⭐"
-        },
+            "nombre": "Ángel Miguel Fuentes Barajas",
+            "cargo": "Subcomandante",
+            "foto": angelImage,
+            "biografia": "Fundador y pilar fundamental del cuerpo de bomberos, con una dedicación inquebrantable desde 2009. Teniente del cuerpo de bomberos. Posee formación, experiencia y liderazgo institucional. Participa activamente en operaciones y procesos administrativos estratégicos.",
+            "rangoIcono": "⭐"
+        }
     ],
-    "Personal Operativo": [
+    "Personal administrativo": [
         {
-            nombre: "Mayerly Sierra",
-            cargo: "Bombera Operativa",
-            foto: SierraImage,
-            biografia: "Incorporación reciente al cuerpo. Actualmente en proceso de capacitación y fortalecimiento de habilidades operativas. Con disposición y compromiso con la labor bomberil.",
-            rangoIcono: "👩‍🚒"
-        },
-                {
-            nombre: "José Barrionuevo",
-            cargo: "Bombero Operativo",
-            foto: joseImage,
-            biografia: "Miembro comprometido, con alto sentido del deber y respeto por la jerarquía. Su actitud colaborativa lo convierte en un apoyo constante durante las intervenciones.",
-            rangoIcono: "👩‍🚒"
+            "nombre": "Javier Monroy Jaimes",
+            "cargo": "Administrativo",
+            "foto": javierImage,
+            "biografia": "El más experimentado del grupo en conducción de vehículos de emergencia. Actualmente lidera el equipo de conductores, asegurando que cada movilización sea oportuna y segura.",
+            "rangoIcono": "🧑‍🚒"
         },
         {
-            nombre: "Maribel Chanaga",
-            cargo: "Cabo",
-            foto: ChanagaImage,
-            biografia: "Especialista en incendios forestales y atención prehospitalaria (APH). Como cabo, combina conocimiento técnico y liderazgo operativo. Referente dentro del equipo.",
-            rangoIcono: "👩‍🚒"
+            "nombre": "Javier Mauricio Monroy Barrionuevo",
+            "cargo": "Administrativo",
+            "foto": mauricioImage,
+            "biografia": "Apoya tanto en la línea operativa como en la gestión interna del cuerpo. Con amplia experiencia y sentido estratégico, es enlace clave entre lo administrativo y lo operativo. Siempre dispuesto, resolutivo y con una visión clara de crecimiento institucional.",
+            "rangoIcono": "✍️"
         },
         {
-            nombre: "Erika Martínez",
-            cargo: "Cabo",
-            foto: martinezImage,
-            biografia: "Capacitada en control de incendios forestales y APH. Su profesionalismo, experiencia y temple en emergencias la convierten en una figura clave del cuerpo operativo.",
-            rangoIcono: "👩‍🚒"
-        },
-        {
-            nombre: "Cristian Navas",
-            cargo: "Bombero Operativo",
-            foto: NavasImage,
-            biografia: "Bombero capacitado y conductor habilitado para manejar máquina extintora. Cuenta con sólida experiencia en emergencias, destacándose por su responsabilidad y precisión al momento de conducir bajo presión.",
-            rangoIcono: "🧑‍🚒"
-        },
-        {
-            nombre: "Sebastián Morales",
-            cargo: "Cabo",
-            foto: MoralesImage,
-            biografia: "Cabo activo con experiencia en manejo de máquina extintora. Se destaca por su liderazgo en emergencias y por su compromiso con la formación y disciplina del equipo.",
-            rangoIcono: "🧑‍🚒"
-        },
-        {
-            nombre: "Nathalia Monroy",
-            cargo: "Bombera Operativa",
-            foto: nathaliaImage,
-            biografia: "Encargada de la estrategia de comunicación institucional. Asegura que la comunidad esté informada con transparencia, veracidad y responsabilidad sobre las acciones del cuerpo de bomberos.",
-            rangoIcono: "✍️"
-        },
-        {
-            nombre: "Shayra Vera",
-            cargo: "Bombera Operativa",
-            foto: VeraImage,
-            biografia: "Miembro activo del equipo. Participa con disposición en las actividades operativas y está en constante proceso de formación.",
-            rangoIcono: "👩‍🚒"
-        },
+            "nombre": "Giscela Fernanda Becerra Torrado",
+            "cargo": "Auxiliar administrativa",
+            "foto": giscelaImage,
+            "biografia": "Apoya la organización documental y el desarrollo de las actividades administrativas de la institución. Su función comprende el registro y la actualización de información, el seguimiento de trámites y el apoyo a la atención de solicitudes. Con una gestión ordenada y coordinada con el equipo administrativo, contribuye a que los procesos internos acompañen de manera oportuna el servicio bomberil.",
+            "rangoIcono": null
+        }
     ],
-    "Personal Administrativo y de Apoyo": [
+    "Equipo profesional": [
         {
-            nombre: "Javier Monroy",
-            cargo: "Cabo",
-            foto: javierImage,
-            biografia: "El más experimentado del grupo en conducción de vehículos de emergencia. Actualmente lidera el equipo de conductores, asegurando que cada movilización sea oportuna y segura.",
-            rangoIcono: "🧑‍🚒"
+            "nombre": "Diana Martínez",
+            "cargo": "Fiscal",
+            "foto": dianaImage,
+            "biografia": "Ejerce la fiscalización de la gestión institucional, con atención al manejo de los recursos y al cumplimiento de las disposiciones internas. Su labor se orienta a revisar los soportes de la gestión, advertir novedades y promover prácticas transparentes y responsables. Desde este cargo contribuye al cuidado del patrimonio y a la confianza en el trabajo del Cuerpo de Bomberos.",
+            "rangoIcono": "✍️"
         },
         {
-            nombre: "Mauricio Monroy",
-            cargo: "Bombero Operativo",
-            foto: mauricioImage,
-            biografia: "Apoya tanto en la línea operativa como en la gestión interna del cuerpo. Con amplia experiencia y sentido estratégico, es enlace clave entre lo administrativo y lo operativo. Siempre dispuesto, resolutivo y con una visión clara de crecimiento institucional.",
-            rangoIcono: "✍️"
+            "nombre": "Jorge Núñez",
+            "cargo": "Jurídico",
+            "foto": JorgeImage,
+            "biografia": "Encargado de brindar soporte legal al cuerpo de bomberos. Garantiza que cada acción institucional esté dentro del marco normativo vigente. Su orientación jurídica fortalece la transparencia, el cumplimiento y la toma de decisiones responsables.",
+            "rangoIcono": "✍️"
         },
         {
-            nombre: "German Gonzales",
-            cargo: "Psicologo",
-            foto: GermanImage,
-            biografia: "Brinda apoyo emocional y psicosocial al personal operativo y administrativo. Su trabajo fortalece la salud mental, la convivencia y la preparación emocional ante situaciones de alto estrés, propias del servicio bomberil.",
-            rangoIcono: "✍️"
+            "nombre": "Germán Gonzales",
+            "cargo": "Psicólogo",
+            "foto": GermanImage,
+            "biografia": "Brinda apoyo emocional y psicosocial al personal operativo y administrativo. Su trabajo fortalece la salud mental, la convivencia y la preparación emocional ante situaciones de alto estrés, propias del servicio bomberil.",
+            "rangoIcono": "✍️"
         },
         {
-            nombre: "Jorge Nuñez",
-            cargo: "Juridico",
-            foto: JorgeImage,
-            biografia: "Encargado de brindar soporte legal al cuerpo de bomberos. Garantiza que cada acción institucional esté dentro del marco normativo vigente. Su orientación jurídica fortalece la transparencia, el cumplimiento y la toma de decisiones responsables.",
-            rangoIcono: "✍️"
-        },
-        {
-            nombre: "Diana Martinez",
-            cargo: "Fiscal",
-            foto: "https://placehold.co/150x150/007bff/ffffff?text=Diana+M.",
-            biografia: "Vigila y evalúa los procesos contables, financieros y administrativos del cuerpo. Asegura que los recursos sean bien gestionados y que las operaciones se mantengan bajo los principios de legalidad, eficiencia y honestidad.",
-            rangoIcono: "✍️"
-        },
-        {
-            nombre: "Jesus Cabrera ",
-            cargo: "Profesional de SST",
-            foto: "https://placehold.co/150x150/007bff/ffffff?text=Jesus+C.",
-            biografia: "Responsable de implementar y mantener las condiciones seguras en las actividades operativas y administrativas. Su labor garantiza que cada miembro del cuerpo trabaje bajo estándares que protejan su integridad física y mental.",
-            rangoIcono: "✍️"
-        },
+            "nombre": "Jesús Manuel Cabrera Santos",
+            "cargo": "Profesional de Seguridad y Salud en el Trabajo (SST)",
+            "foto": null,
+            "biografia": "Responsable de implementar y mantener las condiciones seguras en las actividades operativas y administrativas. Su labor garantiza que cada miembro del cuerpo trabaje bajo estándares que protejan su integridad física y mental.",
+            "rangoIcono": "✍️"
+        }
     ],
+    "Personal operativo": [
+        {
+            "nombre": "Mayerly Sierra",
+            "cargo": "Bombera Operativa",
+            "foto": SierraImage,
+            "biografia": "Incorporación reciente al cuerpo. Actualmente en proceso de capacitación y fortalecimiento de habilidades operativas. Con disposición y compromiso con la labor bomberil.",
+            "rangoIcono": "👩‍🚒"
+        },
+        {
+            "nombre": "José Barrionuevo",
+            "cargo": "Bombero Operativo",
+            "foto": joseImage,
+            "biografia": "Miembro comprometido, con alto sentido del deber y respeto por la jerarquía. Su actitud colaborativa lo convierte en un apoyo constante durante las intervenciones.",
+            "rangoIcono": "👩‍🚒"
+        },
+        {
+            "nombre": "Maribel Chanaga",
+            "cargo": "Cabo",
+            "foto": ChanagaImage,
+            "biografia": "Especialista en incendios forestales y atención prehospitalaria (APH). Como cabo, combina conocimiento técnico y liderazgo operativo. Referente dentro del equipo.",
+            "rangoIcono": "👩‍🚒"
+        },
+        {
+            "nombre": "Erika Martínez",
+            "cargo": "Cabo",
+            "foto": martinezImage,
+            "biografia": "Capacitada en control de incendios forestales y APH. Su profesionalismo, experiencia y temple en emergencias la convierten en una figura clave del cuerpo operativo.",
+            "rangoIcono": "👩‍🚒"
+        },
+        {
+            "nombre": "Cristian Navas",
+            "cargo": "Bombero Operativo",
+            "foto": null,
+            "biografia": "Bombero capacitado y conductor habilitado para manejar máquina extintora. Cuenta con sólida experiencia en emergencias, destacándose por su responsabilidad y precisión al momento de conducir bajo presión.",
+            "rangoIcono": "🧑‍🚒"
+        },
+        {
+            "nombre": "Sebastián Morales",
+            "cargo": "Cabo",
+            "foto": MoralesImage,
+            "biografia": "Cabo activo con experiencia en manejo de máquina extintora. Se destaca por su liderazgo en emergencias y por su compromiso con la formación y disciplina del equipo.",
+            "rangoIcono": "🧑‍🚒"
+        },
+        {
+            "nombre": "Nathalia Monroy",
+            "cargo": "Bombera Operativa",
+            "foto": nathaliaImage,
+            "biografia": "Encargada de la estrategia de comunicación institucional. Asegura que la comunidad esté informada con transparencia, veracidad y responsabilidad sobre las acciones del cuerpo de bomberos.",
+            "rangoIcono": "✍️"
+        },
+        {
+            "nombre": "Shayra Vera",
+            "cargo": "Bombera Operativa",
+            "foto": VeraImage,
+            "biografia": "Miembro activo del equipo. Participa con disposición en las actividades operativas y está en constante proceso de formación.",
+            "rangoIcono": "👩‍🚒"
+        },
+        {
+            "nombre": "Erick Santiago Riaño León",
+            "cargo": "Conductor",
+            "foto": null,
+            "rangoIcono": null,
+            "biografia": "Se incorpora al personal operativo como conductor. Su función es apoyar la movilización del personal y de los recursos de la estación, siguiendo las indicaciones del mando y priorizando la seguridad durante los desplazamientos. Participa en el alistamiento básico del vehículo y en el reporte de novedades, como parte de la preparación necesaria para responder a las emergencias."
+        },
+        {
+            "nombre": "Jaime Andrés Almeyda Delgado",
+            "cargo": "Conductor",
+            "foto": null,
+            "rangoIcono": null,
+            "biografia": "Integra el equipo operativo en el área de conducción. Su labor se orienta al traslado seguro del personal y de los equipos, al cuidado de los vehículos asignados y a la coordinación con los responsables del servicio. El seguimiento de las revisiones básicas y la comunicación oportuna de novedades forman parte de su aporte a la disponibilidad de los recursos de la estación."
+        },
+        {
+            "nombre": "Diego Fernando Leal Hernández",
+            "cargo": "Conductor",
+            "foto": null,
+            "rangoIcono": null,
+            "biografia": "Se vincula al personal operativo como conductor, con funciones de apoyo a los desplazamientos y a la movilización de recursos durante los servicios institucionales. Participa en la preparación del vehículo, la revisión básica antes de salir y el reporte de las condiciones encontradas. Su trabajo debe mantenerse coordinado con el mando, con atención al cuidado del equipo y a la seguridad de las personas."
+        },
+        {
+            "nombre": "Faider Stiven Barrera",
+            "cargo": "Aspirante",
+            "foto": null,
+            "rangoIcono": null,
+            "biografia": "Inicia su proceso de formación y adaptación a la vida institucional como aspirante. Su participación se desarrolla en las actividades autorizadas y bajo la orientación del personal responsable, de acuerdo con su etapa de aprendizaje. Este proceso busca fortalecer la disciplina, el trabajo en equipo, la prevención y el compromiso con la comunidad, antes de asumir funciones que requieran preparación y autorización específicas."
+        }
+    ]
 };
 
+
+const avatarMiembro = (nombre) => {
+    const iniciales = nombre.trim().split(/\s+/).slice(0, 2).map((parte) => parte[0]).join('').toUpperCase();
+    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160"><rect width="160" height="160" rx="80" fill="#0b2743"/><text x="80" y="85" text-anchor="middle" dominant-baseline="middle" fill="white" font-family="Arial,sans-serif" font-size="48">' + iniciales + '</text></svg>'
+    );
+};
 
 export default function Nosotros() {
     const [expandedSections, setExpandedSections] = useState({
@@ -396,7 +442,7 @@ export default function Nosotros() {
                             Nuestro Talento Humano
                             <i className={`fas fa-chevron-down ${expandedSections.talentoHumano ? 'rotate' : ''}`}></i>
                         </button>
-                        <div className={`accordion-content ${expandedSections.talentoHumano ? 'expanded' : ''}`}>
+                        <div className={`accordion-content talento-contenido ${expandedSections.talentoHumano ? 'expanded' : ''}`}>
                             <div className="talento-scroll-controls">
                                 <button
                                     type="button"
@@ -409,25 +455,24 @@ export default function Nosotros() {
                             </div>
                             <div className="equipo-categorias" ref={talentoGridRef}>
                                 {Object.entries(equipoCategorizado).map(([categoria, miembros]) => (
-                                    <div key={categoria} className="equipo-categoria-container">
+                                    <section key={categoria} className="equipo-categoria-container" aria-label={categoria}>
                                         <h3 className="equipo-categoria-title">
                                             {categoria}
                                         </h3>
                                         <div className="equipo-grid">
                                             {miembros.map((member) => (
-                                                <div
-                                                    key={member.nombre}
+                                                <button type="button" key={member.nombre}
                                                     className="miembro-card"
                                                     onClick={() => openModal(member)}
                                                 >
                                                     <div className="miembro-foto-container">
                                                         <img
-                                                            src={member.foto}
+                                                            src={member.foto || avatarMiembro(member.nombre)}
                                                             alt={member.nombre}
                                                             className="miembro-foto"
                                                             onError={(e) => {
                                                                 e.target.onerror = null;
-                                                                e.target.src = "https://placehold.co/150x150/cccccc/000000?text=No+Foto";
+                                                                e.target.src = avatarMiembro(member.nombre);
                                                             }}
                                                         />
                                                         {member.rangoIcono && (
@@ -436,12 +481,12 @@ export default function Nosotros() {
                                                             </span>
                                                         )}
                                                     </div>
-                                                    <h4 className="miembro-nombre">{member.nombre}</h4>
-                                                    <p className="miembro-cargo">{member.cargo}</p>
-                                                </div>
+                                                    <span className="miembro-nombre">{member.nombre}</span>
+                                                    <span className="miembro-cargo">{member.cargo}</span>
+                                                </button>
                                             ))}
                                         </div>
-                                    </div>
+                                    </section>
                                 ))}
                                 <div ref={talentoBottomRef} aria-hidden="true"></div>
                             </div>
@@ -462,12 +507,12 @@ export default function Nosotros() {
                             </button>
                             <div className="modal-header">
                                 <img
-                                    src={selectedMember.foto}
+                                    src={selectedMember.foto || avatarMiembro(selectedMember.nombre)}
                                     alt={selectedMember.nombre}
                                     className="modal-foto"
                                     onError={(e) => {
                                         e.target.onerror = null;
-                                        e.target.src = "https://placehold.co/150x150/cccccc/000000?text=No+Foto";
+                                        e.target.src = avatarMiembro(selectedMember.nombre);
                                     }}
                                 />
                                 <h3 className="modal-nombre">{selectedMember.nombre}</h3>

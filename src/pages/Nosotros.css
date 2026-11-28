@@ -664,3 +664,23 @@ body.no-scroll {
         width: 94%;
     }
 }
+
+/* Organización del talento humano: todas las filas quedan centradas. */
+.nosotros-page-wrapper .equipo-categorias { width:100%; }
+.nosotros-page-wrapper .equipo-categoria-container { margin:0 auto 44px; text-align:center; }
+.nosotros-page-wrapper .equipo-categoria-title { text-align:center; margin-left:auto; margin-right:auto; }
+.nosotros-page-wrapper .equipo-grid { display:flex; flex-wrap:wrap; justify-content:center; align-items:stretch; gap:24px; max-width:1020px; margin:0 auto; }
+.nosotros-page-wrapper .miembro-card { display:flex; flex:0 1 220px; flex-direction:column; align-items:center; justify-content:flex-start; box-sizing:border-box; width:220px; max-width:100%; min-height:256px; padding:26px 20px; border:1px solid rgba(11,39,67,0.12); border-top:3px solid #b52828; font:inherit; text-align:center; }
+.nosotros-page-wrapper .miembro-card:focus-visible { outline:3px solid #0b2743; outline-offset:4px; }
+.nosotros-page-wrapper .miembro-card .miembro-foto-container { flex-shrink:0; margin:0 auto 16px; }
+.nosotros-page-wrapper .miembro-nombre { display:block; margin:0 0 10px; font-size:1.05rem; line-height:1.4; overflow-wrap:anywhere; text-align:center; }
+.nosotros-page-wrapper .miembro-cargo { display:block; margin:0; font-size:0.95rem; line-height:1.5; text-align:center; }
+.nosotros-page-wrapper .modal-nombre, .nosotros-page-wrapper .modal-cargo { text-align:center; overflow-wrap:anywhere; }
+@media(max-width:576px) { .nosotros-page-wrapper .equipo-grid { gap:18px; } .nosotros-page-wrapper .miembro-card { flex-basis:100%; width:100%; max-width:320px; min-height:240px; } }
+.nosotros-page-wrapper .talento-contenido.expanded { max-height:none; }
+/* Retratos completos, sin recortar rostros ni las fotografías actualizadas. */
+.nosotros-page-wrapper .miembro-card .miembro-foto-container { width:138px; height:174px; margin:0 auto 18px; }
+.nosotros-page-wrapper .miembro-foto { border-radius:14px; object-fit:contain; object-position:center; background:#173e87; }
+.nosotros-page-wrapper .miembro-card { min-height:326px; }
+.nosotros-page-wrapper .modal-foto { width:180px; height:226px; border-radius:14px; object-fit:contain; object-position:center; background:#173e87; }
+.nosotros-page-wrapper .miembro-foto, .nosotros-page-wrapper .modal-foto { box-sizing:border-box; }
