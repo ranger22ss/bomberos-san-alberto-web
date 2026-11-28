@@ -119,13 +119,6 @@ const equipoCategorizado = {
             "rangoIcono": "👩‍🚒"
         },
         {
-            "nombre": "Cristian Navas",
-            "cargo": "Bombero Operativo",
-            "foto": null,
-            "biografia": "Bombero capacitado y conductor habilitado para manejar máquina extintora. Cuenta con sólida experiencia en emergencias, destacándose por su responsabilidad y precisión al momento de conducir bajo presión.",
-            "rangoIcono": "🧑‍🚒"
-        },
-        {
             "nombre": "Sebastián Morales",
             "cargo": "Cabo",
             "foto": MoralesImage,
