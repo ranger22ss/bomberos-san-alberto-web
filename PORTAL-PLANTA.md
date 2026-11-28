@@ -43,3 +43,11 @@ Los datos de formularios se mantienen únicamente en memoria React; no se envía
 `npm test -- --watchAll=false --runInBand --runTestsByPath src/components/PersonalPlanta.test.js src/services/documentosPlanta.test.js`
 
 El test antiguo App.test.js pertenece al ejemplo inicial de Create React App y busca “learn react”; no valida esta web.
+
+## Conductores
+
+La sección Conductores ofrece los tres formatos originales: vehículos livianos (39 verificaciones), carrotanque (37) y máquina extintora (49). El catálogo está en `src/data/formatosConductores.json` y conserva referencias a las celdas de origen. Se eliminaron las columnas semanales; fecha, responsable y turno se registran en el encabezado común.
+
+Cada PDF conserva código, versión y fecha de aprobación del formato, datos del vehículo, tablas C/NC, observaciones, firmas y seguimiento correctivo. La máquina incluye documentación SI/NO, entrega entre conductores, órdenes de servicio, esquema exterior con marcas numeradas y conclusiones del jefe de operaciones. Solo este formato admite No aplica, conforme a su nota original. Las dos preguntas de nivel de transmisión se mantienen como aparecen en el Excel.
+
+Todas las verificaciones requieren respuesta. Los incumplimientos requieren observaciones y las marcas del esquema exterior requieren descripción. Los datos se mantienen en memoria y se descargan en PDF, sin almacenarse en la base de datos.

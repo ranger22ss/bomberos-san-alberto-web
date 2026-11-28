@@ -1,0 +1,1279 @@
+[
+  {
+    "id": "livianos",
+    "nombre": "Vehículos livianos",
+    "archivoFuente": "livianos.xls",
+    "titulo": "INSPECCIÓN GENERAL VEHICULOS LIVIANOS",
+    "codigo": "SG-SST-FT-FIV- 001",
+    "version": "Version:01",
+    "fechaAprobacion": "F.A. 05/05/2025",
+    "campos": [
+      {
+        "id": "area",
+        "label": "Área",
+        "origen": "A6",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "localizacion",
+        "label": "Localización",
+        "origen": "B6",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "reportado",
+        "label": "Reportado a/cargo",
+        "origen": "A8",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "conductor",
+        "label": "Nombre conductor",
+        "origen": "A9",
+        "tipo": "text",
+        "requerido": true
+      },
+      {
+        "id": "licencia",
+        "label": "Lic. Conducción",
+        "origen": "A10",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "categoria",
+        "label": "Categoría",
+        "origen": "B10",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "placa",
+        "label": "Placa",
+        "origen": "A11",
+        "tipo": "text",
+        "requerido": true
+      },
+      {
+        "id": "marca",
+        "label": "Marca",
+        "origen": "B11",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "modelo",
+        "label": "Modelo",
+        "origen": "F11",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "soat",
+        "label": "SOAT (Vence)",
+        "origen": "A12",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "poliza",
+        "label": "Póliza contra todo riesgo (vence)",
+        "origen": "A13",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "gases",
+        "label": "Certificado emisión de gases: Vence",
+        "origen": "A14",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "tecnomecanica",
+        "label": "Revisión Técnico mecánica (vence)",
+        "origen": "A15",
+        "tipo": "text",
+        "requerido": false
+      }
+    ],
+    "cierre": [
+      {
+        "id": "sst",
+        "label": "Nombre del inspector SST / coordinador",
+        "origen": "A64",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "responsableCorrectivo",
+        "label": "Responsable",
+        "origen": "A72",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "verificador",
+        "label": "Verificador del correctivo",
+        "origen": "A73",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "fechaCorrectivo",
+        "label": "Fecha correctivo",
+        "origen": "E73",
+        "tipo": "text",
+        "requerido": false
+      }
+    ],
+    "secciones": [
+      {
+        "titulo": "LUCES",
+        "origen": "A19",
+        "items": [
+          {
+            "id": "livianos-fila-21",
+            "label": "De trabajo delanteras( altas, bajas )",
+            "origen": "A21",
+            "numero": 1
+          },
+          {
+            "id": "livianos-fila-22",
+            "label": "De trabajo traseras",
+            "origen": "A22",
+            "numero": 2
+          },
+          {
+            "id": "livianos-fila-23",
+            "label": "Direccionales",
+            "origen": "A23",
+            "numero": 3
+          },
+          {
+            "id": "livianos-fila-24",
+            "label": "De parqueo",
+            "origen": "A24",
+            "numero": 4
+          },
+          {
+            "id": "livianos-fila-25",
+            "label": "Stop",
+            "origen": "A25",
+            "numero": 5
+          }
+        ]
+      },
+      {
+        "titulo": "CABINA",
+        "origen": "A26",
+        "items": [
+          {
+            "id": "livianos-fila-27",
+            "label": "Espejo central",
+            "origen": "A27",
+            "numero": 6
+          },
+          {
+            "id": "livianos-fila-28",
+            "label": "Espejos laterales",
+            "origen": "A28",
+            "numero": 7
+          },
+          {
+            "id": "livianos-fila-29",
+            "label": "Alarma de Retroceso",
+            "origen": "A29",
+            "numero": 8
+          },
+          {
+            "id": "livianos-fila-30",
+            "label": "Pito",
+            "origen": "A30",
+            "numero": 9
+          },
+          {
+            "id": "livianos-fila-31",
+            "label": "Seguro del capot",
+            "origen": "A31",
+            "numero": 10
+          },
+          {
+            "id": "livianos-fila-32",
+            "label": "Freno de Servicio",
+            "origen": "A32",
+            "numero": 11
+          },
+          {
+            "id": "livianos-fila-33",
+            "label": "Freno de emergencia",
+            "origen": "A33",
+            "numero": 12
+          },
+          {
+            "id": "livianos-fila-34",
+            "label": "Dirección( desajuste, ruido).",
+            "origen": "A34",
+            "numero": 13
+          },
+          {
+            "id": "livianos-fila-35",
+            "label": "Cinturones de Seguridad",
+            "origen": "A35",
+            "numero": 14
+          },
+          {
+            "id": "livianos-fila-36",
+            "label": "Puertas ( estado,vidrios,seguros,manigueta)",
+            "origen": "A36",
+            "numero": 15
+          },
+          {
+            "id": "livianos-fila-37",
+            "label": "Vidrio frontal en buen estado.",
+            "origen": "A37",
+            "numero": 16
+          },
+          {
+            "id": "livianos-fila-38",
+            "label": "Limpia vidrios( plumilla,agua)",
+            "origen": "A38",
+            "numero": 17
+          },
+          {
+            "id": "livianos-fila-39",
+            "label": "Extintor (10 lbs) P.Q.S",
+            "origen": "A39",
+            "numero": 18
+          },
+          {
+            "id": "livianos-fila-40",
+            "label": "Botiquín",
+            "origen": "A40",
+            "numero": 19
+          },
+          {
+            "id": "livianos-fila-41",
+            "label": "Gato, palanca y cruceta",
+            "origen": "A41",
+            "numero": 20
+          },
+          {
+            "id": "livianos-fila-42",
+            "label": "Chaleco reflectivo",
+            "origen": "A42",
+            "numero": 21
+          },
+          {
+            "id": "livianos-fila-43",
+            "label": "Triangulos reflectivos",
+            "origen": "A43",
+            "numero": 22
+          },
+          {
+            "id": "livianos-fila-44",
+            "label": "Conos reflectivos",
+            "origen": "A44",
+            "numero": 23
+          },
+          {
+            "id": "livianos-fila-45",
+            "label": "Asientos en buena condicion",
+            "origen": "A45",
+            "numero": 24
+          },
+          {
+            "id": "livianos-fila-46",
+            "label": "Indicadores (Hidráulico- velocimetro-temperatura-presión aceite,combustible).",
+            "origen": "A46",
+            "numero": 25
+          },
+          {
+            "id": "livianos-fila-47",
+            "label": "Acondicionador de aire.",
+            "origen": "A47",
+            "numero": 26
+          },
+          {
+            "id": "livianos-fila-48",
+            "label": "Caja de cambios en buen estado.",
+            "origen": "A48",
+            "numero": 27
+          },
+          {
+            "id": "livianos-fila-49",
+            "label": "Equipo carretera completo",
+            "origen": "A49",
+            "numero": 28
+          },
+          {
+            "id": "livianos-fila-50",
+            "label": "Tapa platón (camioneta)",
+            "origen": "A50",
+            "numero": 29
+          },
+          {
+            "id": "livianos-fila-51",
+            "label": "Estado del platón (fibra)",
+            "origen": "A51",
+            "numero": 30
+          }
+        ]
+      },
+      {
+        "titulo": "LLANTAS",
+        "origen": "A52",
+        "items": [
+          {
+            "id": "livianos-fila-53",
+            "label": "Llantas( lisas,abultamientos,cortaduras,tuercas)",
+            "origen": "A53",
+            "numero": 31
+          },
+          {
+            "id": "livianos-fila-54",
+            "label": "Llanta de repuesto",
+            "origen": "A54",
+            "numero": 32
+          }
+        ]
+      },
+      {
+        "titulo": "ESTADO MECANICO",
+        "origen": "A55",
+        "items": [
+          {
+            "id": "livianos-fila-56",
+            "label": "Control de fugas hidráulicas, de aceite",
+            "origen": "A56",
+            "numero": 33
+          },
+          {
+            "id": "livianos-fila-57",
+            "label": "Estado de correas",
+            "origen": "A57",
+            "numero": 34
+          },
+          {
+            "id": "livianos-fila-58",
+            "label": "Batería ( cables,bornes,niveles)",
+            "origen": "A58",
+            "numero": 35
+          },
+          {
+            "id": "livianos-fila-59",
+            "label": "Radiador( fugas, tapa )",
+            "origen": "A59",
+            "numero": 36
+          },
+          {
+            "id": "livianos-fila-60",
+            "label": "Tanque de combustible(Abrasaderas-soporte)",
+            "origen": "A60",
+            "numero": 37
+          },
+          {
+            "id": "livianos-fila-61",
+            "label": "Mangueras",
+            "origen": "A61",
+            "numero": 38
+          },
+          {
+            "id": "livianos-fila-62",
+            "label": "Suspensión, terminales",
+            "origen": "A62",
+            "numero": 39
+          }
+        ]
+      }
+    ],
+    "firmas": [
+      "FIRMA DEL CONDUCTOR",
+      "FIRMA DEL INSP SST / COORD"
+    ],
+    "firmaFinal": [
+      "Responsable",
+      "Firma",
+      "Verificador del correctivo",
+      "Fecha correctivo"
+    ],
+    "permiteNA": false,
+    "documentos": [],
+    "notas": []
+  },
+  {
+    "id": "carrotanque",
+    "nombre": "Carrotanque",
+    "archivoFuente": "carrotanque.xls",
+    "titulo": "INSPECCIÓN DE  CARROTANQUE",
+    "codigo": "SG-SST-FT-FC- 002",
+    "version": "Version:01",
+    "fechaAprobacion": "F.A. 05/05/2025",
+    "campos": [
+      {
+        "id": "tarjeta",
+        "label": "Tarjeta de propiedad",
+        "origen": "A8",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "permiso",
+        "label": "Permiso del ministerio de transporte",
+        "origen": "C8",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "conductor",
+        "label": "Nombre conductor",
+        "origen": "A9",
+        "tipo": "text",
+        "requerido": true
+      },
+      {
+        "id": "certificadoTanque",
+        "label": "Certificado tanque",
+        "origen": "F9",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "licencia",
+        "label": "Licencia de Conducción Nacional",
+        "origen": "A10",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "modelo",
+        "label": "Modelo",
+        "origen": "J10",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "placa",
+        "label": "Placa",
+        "origen": "A11",
+        "tipo": "text",
+        "requerido": true
+      },
+      {
+        "id": "remolque",
+        "label": "Placa remolque",
+        "origen": "C11",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "marca",
+        "label": "Marca",
+        "origen": "J11",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "soat",
+        "label": "SOAT (Vence)",
+        "origen": "A12",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "poliza",
+        "label": "Póliza de responsabilidad civil (Vence)",
+        "origen": "C12",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "tecnomecanica",
+        "label": "Revisión Técnico mecánica (vence)",
+        "origen": "A13",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "cisterna",
+        "label": "Tipo Cisterna",
+        "origen": "G13",
+        "tipo": "text",
+        "requerido": false
+      }
+    ],
+    "cierre": [
+      {
+        "id": "sst",
+        "label": "Nombre del inspector SST / coordinador",
+        "origen": "A59",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "notificado",
+        "label": "Notificado Responsable del área",
+        "origen": "A66",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "fechaNotificacion",
+        "label": "Fecha",
+        "origen": "E66",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "fechaCorrectivo",
+        "label": "Fecha de Correctivo",
+        "origen": "J66",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "fechaSeguimiento",
+        "label": "Fecha seguimiento compromisos",
+        "origen": "A68",
+        "tipo": "text",
+        "requerido": false
+      }
+    ],
+    "secciones": [
+      {
+        "titulo": "LUCES",
+        "origen": "A17",
+        "items": [
+          {
+            "id": "carrotanque-fila-18",
+            "label": "De Trabajo delanteras",
+            "origen": "A18",
+            "numero": 1
+          },
+          {
+            "id": "carrotanque-fila-19",
+            "label": "De trabajo traseras",
+            "origen": "A19",
+            "numero": 2
+          },
+          {
+            "id": "carrotanque-fila-20",
+            "label": "Direccionales Delanteras Y Traseras",
+            "origen": "A20",
+            "numero": 3
+          },
+          {
+            "id": "carrotanque-fila-21",
+            "label": "Stop Traseros",
+            "origen": "A21",
+            "numero": 4
+          }
+        ]
+      },
+      {
+        "titulo": "CABINA",
+        "origen": "A22",
+        "items": [
+          {
+            "id": "carrotanque-fila-23",
+            "label": "Espejo Retrovisor",
+            "origen": "A23",
+            "numero": 5
+          },
+          {
+            "id": "carrotanque-fila-24",
+            "label": "Espejos laterales",
+            "origen": "A24",
+            "numero": 6
+          },
+          {
+            "id": "carrotanque-fila-25",
+            "label": "Alarma (o pito)  normal y de Retroceso",
+            "origen": "A25",
+            "numero": 7
+          },
+          {
+            "id": "carrotanque-fila-26",
+            "label": "Letrero de carga ancha y larga",
+            "origen": "A26",
+            "numero": 8
+          },
+          {
+            "id": "carrotanque-fila-27",
+            "label": "Switch Encendido.",
+            "origen": "A27",
+            "numero": 9
+          },
+          {
+            "id": "carrotanque-fila-28",
+            "label": "Frenos de Servicio y de emergencia",
+            "origen": "A28",
+            "numero": 10
+          },
+          {
+            "id": "carrotanque-fila-29",
+            "label": "Licuadora en buen estado",
+            "origen": "A29",
+            "numero": 11
+          },
+          {
+            "id": "carrotanque-fila-30",
+            "label": "Dirección/suspensión(Terminales).",
+            "origen": "A30",
+            "numero": 12
+          },
+          {
+            "id": "carrotanque-fila-31",
+            "label": "Cinturones de Seguridad",
+            "origen": "A31",
+            "numero": 13
+          },
+          {
+            "id": "carrotanque-fila-32",
+            "label": "Estado de la puertas",
+            "origen": "A32",
+            "numero": 14
+          },
+          {
+            "id": "carrotanque-fila-33",
+            "label": "Vidrio frontal en buen estado.",
+            "origen": "A33",
+            "numero": 15
+          },
+          {
+            "id": "carrotanque-fila-34",
+            "label": "Limpia brisas",
+            "origen": "A34",
+            "numero": 16
+          },
+          {
+            "id": "carrotanque-fila-35",
+            "label": "Triangulos, banderolas o conos",
+            "origen": "A35",
+            "numero": 17
+          },
+          {
+            "id": "carrotanque-fila-36",
+            "label": "Extintor (10 lbs) P.Q.S",
+            "origen": "A36",
+            "numero": 18
+          },
+          {
+            "id": "carrotanque-fila-37",
+            "label": "Botiquin Primeros Auxilios",
+            "origen": "A37",
+            "numero": 19
+          },
+          {
+            "id": "carrotanque-fila-38",
+            "label": "chalecos",
+            "origen": "A38",
+            "numero": 20
+          },
+          {
+            "id": "carrotanque-fila-39",
+            "label": "conos",
+            "origen": "A39",
+            "numero": 21
+          },
+          {
+            "id": "carrotanque-fila-40",
+            "label": "Estado de los asientos",
+            "origen": "A40",
+            "numero": 22
+          },
+          {
+            "id": "carrotanque-fila-41",
+            "label": "*Indicadores (Hidraulico- ).",
+            "origen": "A41",
+            "numero": 23
+          },
+          {
+            "id": "carrotanque-fila-42",
+            "label": "*Motor- Refrigerante-orometro, aire).",
+            "origen": "A42",
+            "numero": 24
+          },
+          {
+            "id": "carrotanque-fila-43",
+            "label": "* Velocimetro",
+            "origen": "A43",
+            "numero": 25
+          },
+          {
+            "id": "carrotanque-fila-44",
+            "label": "Bateria y cables",
+            "origen": "A44",
+            "numero": 26
+          }
+        ]
+      },
+      {
+        "titulo": "LLANTAS",
+        "origen": "A45",
+        "items": [
+          {
+            "id": "carrotanque-fila-46",
+            "label": "Sin cortaduras profundas y sin abultamientos",
+            "origen": "A46",
+            "numero": 27
+          },
+          {
+            "id": "carrotanque-fila-47",
+            "label": "estado fisico ( No lisas).",
+            "origen": "A47",
+            "numero": 28
+          },
+          {
+            "id": "carrotanque-fila-48",
+            "label": "llantas de respuesto",
+            "origen": "A48",
+            "numero": 29
+          }
+        ]
+      },
+      {
+        "titulo": "ESTADO MECANICO",
+        "origen": "A49",
+        "items": [
+          {
+            "id": "carrotanque-fila-50",
+            "label": "Control de fugas hidráulicas",
+            "origen": "A50",
+            "numero": 30
+          },
+          {
+            "id": "carrotanque-fila-51",
+            "label": "* Estado de correas",
+            "origen": "A51",
+            "numero": 31
+          },
+          {
+            "id": "carrotanque-fila-52",
+            "label": "Caja de cambios en buen estado.",
+            "origen": "A52",
+            "numero": 32
+          },
+          {
+            "id": "carrotanque-fila-53",
+            "label": "Radiador",
+            "origen": "A53",
+            "numero": 33
+          },
+          {
+            "id": "carrotanque-fila-54",
+            "label": "Tanque de combustible(Abrasaderas-soporte)",
+            "origen": "A54",
+            "numero": 34
+          },
+          {
+            "id": "carrotanque-fila-55",
+            "label": "Mangueras",
+            "origen": "A55",
+            "numero": 35
+          },
+          {
+            "id": "carrotanque-fila-56",
+            "label": "Vidrio frontal en buen estado.",
+            "origen": "A56",
+            "numero": 36
+          },
+          {
+            "id": "carrotanque-fila-57",
+            "label": "Cadena cardan",
+            "origen": "A57",
+            "numero": 37
+          }
+        ]
+      }
+    ],
+    "firmas": [
+      "FIRMA DEL CONDUCTOR",
+      "FIRMA DEL INSP SST / COORD"
+    ],
+    "firmaFinal": [
+      "Firma Conductor",
+      "Notificado Responsable del área",
+      "Fecha",
+      "Fecha de Correctivo",
+      "Fecha seguimiento compromisos"
+    ],
+    "permiteNA": false,
+    "documentos": [],
+    "notas": []
+  },
+  {
+    "id": "maquina",
+    "nombre": "Máquina extintora",
+    "archivoFuente": "maquina.xlsx",
+    "titulo": "INSPECCION PREOPERACIONAL DE LA MAQUINA EXTINTORA",
+    "codigo": "SG-SST-FT-FVE-003",
+    "version": "Version:01",
+    "fechaAprobacion": "F.A. 05/05/2025",
+    "campos": [
+      {
+        "id": "placa",
+        "label": "Placa",
+        "origen": "B9",
+        "tipo": "text",
+        "requerido": true
+      },
+      {
+        "id": "modelo",
+        "label": "Modelo",
+        "origen": "B9",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "marca",
+        "label": "Marca",
+        "origen": "B9",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "conductor",
+        "label": "Conductor de turno",
+        "origen": "B10",
+        "tipo": "text",
+        "requerido": true
+      },
+      {
+        "id": "kilometrajeEntrega",
+        "label": "Kilometraje entrega",
+        "origen": "B11",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "tanqueoEntrega",
+        "label": "Tanqueo",
+        "origen": "N11",
+        "tipo": "siNo",
+        "requerido": false
+      },
+      {
+        "id": "entregadoPor",
+        "label": "Entregado por",
+        "origen": "B14",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "recibidoPor",
+        "label": "Recibido por",
+        "origen": "L14",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "horaEntrega",
+        "label": "Hora",
+        "origen": "V14",
+        "tipo": "time",
+        "requerido": false
+      },
+      {
+        "id": "kilometrajeEsporadico",
+        "label": "Kilometraje",
+        "origen": "B15",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "tanqueoEsporadico",
+        "label": "Tanqueo",
+        "origen": "N15",
+        "tipo": "siNo",
+        "requerido": false
+      }
+    ],
+    "cierre": [
+      {
+        "id": "sst",
+        "label": "Nombre del inspector SST / coordinador",
+        "origen": "A75",
+        "tipo": "text",
+        "requerido": false
+      },
+      {
+        "id": "jefeOperativo",
+        "label": "Jefe operativo",
+        "origen": "D91",
+        "tipo": "text",
+        "requerido": false
+      }
+    ],
+    "secciones": [
+      {
+        "titulo": "LUCES",
+        "origen": "A21",
+        "items": [
+          {
+            "id": "maquina-fila-22",
+            "label": "De Trabajo delanteras",
+            "origen": "A22",
+            "numero": 1
+          },
+          {
+            "id": "maquina-fila-23",
+            "label": "De trabajo traseras",
+            "origen": "A23",
+            "numero": 2
+          },
+          {
+            "id": "maquina-fila-24",
+            "label": "Direccionales Delanteras Y Traseras",
+            "origen": "A24",
+            "numero": 3
+          },
+          {
+            "id": "maquina-fila-25",
+            "label": "Stop Traseros",
+            "origen": "A25",
+            "numero": 4
+          },
+          {
+            "id": "maquina-fila-26",
+            "label": "luces de emergencias, Licuadoras LED.",
+            "origen": "A26",
+            "numero": 5
+          },
+          {
+            "id": "maquina-fila-27",
+            "label": "Balizas de Emergencias",
+            "origen": "A27",
+            "numero": 6
+          }
+        ]
+      },
+      {
+        "titulo": "CABINA",
+        "origen": "A28",
+        "items": [
+          {
+            "id": "maquina-fila-29",
+            "label": "Switch Encendido.",
+            "origen": "A29",
+            "numero": 7
+          },
+          {
+            "id": "maquina-fila-30",
+            "label": "Espejos laterales",
+            "origen": "A30",
+            "numero": 8
+          },
+          {
+            "id": "maquina-fila-31",
+            "label": "vidrio panoramico y ventanas",
+            "origen": "A31",
+            "numero": 9
+          },
+          {
+            "id": "maquina-fila-32",
+            "label": "Plumillas",
+            "origen": "A32",
+            "numero": 10
+          },
+          {
+            "id": "maquina-fila-33",
+            "label": "Pito se servicio",
+            "origen": "A33",
+            "numero": 11
+          },
+          {
+            "id": "maquina-fila-34",
+            "label": "Alarma de Retroceso",
+            "origen": "A34",
+            "numero": 12
+          },
+          {
+            "id": "maquina-fila-35",
+            "label": "Sirena de emergencia",
+            "origen": "A35",
+            "numero": 13
+          },
+          {
+            "id": "maquina-fila-36",
+            "label": "Frenos de Servicio y de Aire",
+            "origen": "A36",
+            "numero": 14
+          },
+          {
+            "id": "maquina-fila-37",
+            "label": "Dirección/suspensión(Terminales).",
+            "origen": "A37",
+            "numero": 15
+          },
+          {
+            "id": "maquina-fila-38",
+            "label": "Estado de la puertas",
+            "origen": "A38",
+            "numero": 16
+          },
+          {
+            "id": "maquina-fila-39",
+            "label": "Cinturones de Seguridad",
+            "origen": "A39",
+            "numero": 17
+          },
+          {
+            "id": "maquina-fila-40",
+            "label": "Estado de los asientos delanteros",
+            "origen": "A40",
+            "numero": 18
+          },
+          {
+            "id": "maquina-fila-41",
+            "label": "Estado de los asientos Traseros",
+            "origen": "A41",
+            "numero": 19
+          },
+          {
+            "id": "maquina-fila-42",
+            "label": "Sistema eléctrico  general",
+            "origen": "A42",
+            "numero": 20
+          },
+          {
+            "id": "maquina-fila-43",
+            "label": "Indicador Batería",
+            "origen": "A43",
+            "numero": 21
+          },
+          {
+            "id": "maquina-fila-44",
+            "label": "Nivel de aceite de motor",
+            "origen": "A44",
+            "numero": 22
+          },
+          {
+            "id": "maquina-fila-45",
+            "label": "Nivel de aceite hidráulico",
+            "origen": "A45",
+            "numero": 23
+          },
+          {
+            "id": "maquina-fila-46",
+            "label": "Indicador Presión Aceite Motor",
+            "origen": "A46",
+            "numero": 24
+          },
+          {
+            "id": "maquina-fila-47",
+            "label": "Nivel líquido de frenos",
+            "origen": "A47",
+            "numero": 25
+          },
+          {
+            "id": "maquina-fila-48",
+            "label": "Nivel Aceite Transmisión Hidráulica",
+            "origen": "A48",
+            "numero": 26
+          },
+          {
+            "id": "maquina-fila-49",
+            "label": "Nivel Liquido Refrigerante",
+            "origen": "A49",
+            "numero": 27
+          },
+          {
+            "id": "maquina-fila-50",
+            "label": "Indicador Temperatura del Motor",
+            "origen": "A50",
+            "numero": 28
+          },
+          {
+            "id": "maquina-fila-51",
+            "label": "Indicador presión de Aire",
+            "origen": "A51",
+            "numero": 29
+          },
+          {
+            "id": "maquina-fila-52",
+            "label": "Nivel de Transmisión",
+            "origen": "A52",
+            "numero": 30
+          },
+          {
+            "id": "maquina-fila-53",
+            "label": "Tapa de Combustible",
+            "origen": "A53",
+            "numero": 31
+          },
+          {
+            "id": "maquina-fila-54",
+            "label": "Estado general de lámina y  pintura",
+            "origen": "A54",
+            "numero": 32
+          },
+          {
+            "id": "maquina-fila-55",
+            "label": "Nivel de Transmisión",
+            "origen": "A55",
+            "numero": 33
+          }
+        ]
+      },
+      {
+        "titulo": "LLANTAS",
+        "origen": "A56",
+        "items": [
+          {
+            "id": "maquina-fila-57",
+            "label": "Sin cortaduras profundas y sin abultamientos",
+            "origen": "A57",
+            "numero": 34
+          },
+          {
+            "id": "maquina-fila-58",
+            "label": "estado fisico ( No lisas).",
+            "origen": "A58",
+            "numero": 35
+          },
+          {
+            "id": "maquina-fila-59",
+            "label": "llantas de respuesto",
+            "origen": "A59",
+            "numero": 36
+          }
+        ]
+      },
+      {
+        "titulo": "ESTADO MECANICO",
+        "origen": "A60",
+        "items": [
+          {
+            "id": "maquina-fila-61",
+            "label": "Control de fugas hidráulicas",
+            "origen": "A61",
+            "numero": 37
+          },
+          {
+            "id": "maquina-fila-62",
+            "label": "* Estado de correas",
+            "origen": "A62",
+            "numero": 38
+          },
+          {
+            "id": "maquina-fila-63",
+            "label": "Caja de cambios en buen estado.",
+            "origen": "A63",
+            "numero": 39
+          },
+          {
+            "id": "maquina-fila-64",
+            "label": "Radiador",
+            "origen": "A64",
+            "numero": 40
+          },
+          {
+            "id": "maquina-fila-65",
+            "label": "Tanque de combustible (Abrasaderas-soporte)",
+            "origen": "A65",
+            "numero": 41
+          },
+          {
+            "id": "maquina-fila-66",
+            "label": "Estado de las Mangueras",
+            "origen": "A66",
+            "numero": 42
+          },
+          {
+            "id": "maquina-fila-67",
+            "label": "Sistema de escape de Gases",
+            "origen": "A67",
+            "numero": 43
+          },
+          {
+            "id": "maquina-fila-68",
+            "label": "Sistema de Suspensión",
+            "origen": "A68",
+            "numero": 44
+          },
+          {
+            "id": "maquina-fila-69",
+            "label": "Drenar tanques de Combustible y Aire (motores Diesel)",
+            "origen": "A69",
+            "numero": 45
+          },
+          {
+            "id": "maquina-fila-70",
+            "label": "Herramientas",
+            "origen": "A70",
+            "numero": 46
+          },
+          {
+            "id": "maquina-fila-71",
+            "label": "Kit de Carretera",
+            "origen": "A71",
+            "numero": 47
+          },
+          {
+            "id": "maquina-fila-72",
+            "label": "Extintores",
+            "origen": "A72",
+            "numero": 48
+          },
+          {
+            "id": "maquina-fila-73",
+            "label": "Escaleras",
+            "origen": "A73",
+            "numero": 49
+          }
+        ]
+      }
+    ],
+    "firmas": [
+      "FIRMA DEL CONDUCTOR",
+      "FIRMA DEL INSP SST / COORD SST"
+    ],
+    "firmaFinal": [
+      "Jefe operativo"
+    ],
+    "permiteNA": true,
+    "documentos": [
+      {
+        "id": "tarjeta",
+        "label": "Tarjeta de Propiedad",
+        "origen": "A17",
+        "tipo": "siNo",
+        "requerido": false
+      },
+      {
+        "id": "manuales",
+        "label": "Manuales",
+        "origen": "M17",
+        "tipo": "siNo",
+        "requerido": false
+      },
+      {
+        "id": "seguro",
+        "label": "Seguro Obligatorio",
+        "origen": "A18",
+        "tipo": "siNo",
+        "requerido": false
+      },
+      {
+        "id": "tecnomecanica",
+        "label": "Revisión técnico mecánica",
+        "origen": "M18",
+        "tipo": "siNo",
+        "requerido": false
+      }
+    ],
+    "notas": [
+      "CUMPLE: en caso de que exista y/o este en condiciones seguras de uso y/o cumpla con su funcionalidad. En caso contrario marcar NO CUMPLE",
+      "Nota 1: En caso de detectar una falla o ausencia de algún elemento de la maquina se describe en la casilla de  observación y se informa inmediatamente a su superior. En caso de que la convención no aplique al vehículo o equipo, el campo será subrayado, no debe quedar ningún campo en blanco.",
+      "Nota 2: Cuando exista una calificación de Estado No cumple, quien revisa debe dejar la respectiva conclusión del caso."
+    ],
+    "exterior": true,
+    "operacion": "Operación 24 Horas",
+    "entregaEsporadica": "Entrega de vehículo esporádica de un conductor a otro (Diligenciar a diario)",
+    "tablasFinales": true
+  }
+]

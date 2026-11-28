@@ -2,9 +2,11 @@ import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import PersonalPlanta from './PersonalPlanta';
 import { generarDocumentoPlanta } from '../services/documentosPlanta';
 import { equiposEstacion } from '../data/equiposEstacion';
+import { generarInformeConductor } from '../services/documentosConductores';
 
 jest.mock('../services/documentosPlanta', () => ({ generarDocumentoPlanta: jest.fn().mockResolvedValue('PRUEBA') }));
-beforeEach(() => { jest.clearAllMocks(); generarDocumentoPlanta.mockResolvedValue('PRUEBA'); });
+jest.mock('../services/documentosConductores', () => ({ generarInformeConductor: jest.fn() }));
+beforeEach(() => { jest.clearAllMocks(); generarDocumentoPlanta.mockResolvedValue('PRUEBA'); generarInformeConductor.mockResolvedValue('CON-PRUEBA'); });
 
 test('muestra las seis categorías y bloquea un checklist sin listado definitivo', () => {
   render(<PersonalPlanta />);
@@ -75,4 +77,23 @@ test('descarga un solo documento para los doce equipos, incluyendo los que no se
   expect(documento.titulo).toContain('equipos');
   expect(documento.secciones[1].filas).toHaveLength(12);
   expect(documento.secciones).toHaveLength(14);
+});
+
+test('Conductores descarga su formato y conserva separados los datos de los tres Excel', async () => {
+  render(<PersonalPlanta />);
+  fireEvent.click(screen.getByRole('button', { name: 'Conductores' }));
+  fireEvent.change(screen.getByLabelText('Nombre y grado del responsable'), { target: { value: 'Responsable de turno' } });
+  fireEvent.change(screen.getByLabelText('Formato de inspección'), { target: { value: 'livianos' } });
+  fireEvent.change(screen.getByLabelText('Nombre conductor *'), { target: { value: 'Conductor de prueba' } });
+  fireEvent.change(screen.getByLabelText('Placa *'), { target: { value: 'ABC123' } });
+  screen.getAllByRole('combobox').filter((control) => control.getAttribute('aria-label')?.startsWith('Estado ')).forEach((control) => fireEvent.change(control, { target: { value: 'C' } }));
+  fireEvent.click(screen.getByRole('button', { name: 'Descargar PDF' }));
+  await waitFor(() => expect(generarInformeConductor).toHaveBeenCalledTimes(1));
+  expect(generarInformeConductor.mock.calls[0][0].id).toBe('livianos');
+  expect(generarDocumentoPlanta).not.toHaveBeenCalled();
+  fireEvent.change(screen.getByLabelText('Formato de inspección'), { target: { value: 'carrotanque' } });
+  expect(screen.getByLabelText('Placa *')).toHaveValue('');
+  expect(screen.getByRole('button', { name: 'Descargar PDF' })).toBeDisabled();
+  fireEvent.change(screen.getByLabelText('Formato de inspección'), { target: { value: 'livianos' } });
+  expect(screen.getByLabelText('Placa *')).toHaveValue('ABC123');
 });

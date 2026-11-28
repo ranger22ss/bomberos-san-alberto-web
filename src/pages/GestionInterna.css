@@ -212,3 +212,25 @@
 .checklist-vehiculos h4 { padding:14px 18px; background:#0b2743; color:white; border-radius:9px; }
 .checklist-vehiculos .planta-elemento .planta-elemento { border-color:#dce5ec; background:white; }
 @media(max-width:680px) { .equipo-contenido { padding:16px; } .equipo-tarjeta > summary { padding:16px; } .checklist-intro { padding:16px; } }
+.conductores-panel > p { color:#53667b; line-height:1.6; }
+.conductor-formato-titulo { margin:24px 0; padding:18px 22px; border:1px solid #cbd7e1; border-left:4px solid #b52828; border-radius:12px; background:#f3f7fa; }
+.conductor-formato-titulo h4 { margin:0 0 8px; color:#0b2743; }
+.conductor-formato-titulo p { margin:0; font-size:0.9rem; }
+.conductor-seccion { min-width:0; margin:24px 0; padding:0; border:0; }
+.conductor-seccion > legend { padding:12px 16px; box-sizing:border-box; width:100%; color:white; background:#0b2743; border-radius:9px 9px 0 0; font-weight:700; }
+.conductor-tabla-scroll { overflow-x:auto; margin-bottom:20px; }
+.conductor-tabla { width:100%; border-collapse:collapse; font-size:0.95rem; }
+.conductor-tabla th, .conductor-tabla td { border:1px solid #d4dee7; padding:11px 13px; text-align:left; vertical-align:middle; }
+.conductor-tabla thead th { background:#eaf0f5; color:#0b2743; font-weight:750; }
+.conductor-tabla tbody th { font-weight:550; min-width:180px; }
+.conductor-tabla tbody tr:nth-child(even) { background:#f5f8fa; }
+.conductor-tabla select, .conductor-tabla input, .conductor-tabla textarea { box-sizing:border-box; min-height:44px; padding:10px; border:1px solid #bfccd8; border-radius:7px; background:white; color:#172333; font:inherit; width:100%; }
+.conductor-tabla select { min-width:150px; }
+.conductor-tabla textarea { min-height:70px; min-width:200px; resize:vertical; }
+.conductor-tabla input { min-width:70px; }
+.conductor-tabla :is(input,textarea,select):focus { outline:2px solid #4c789f; outline-offset:2px; }
+.conductor-convenciones, .conductor-nota { line-height:1.6; padding:14px 18px; background:#f1f5f8; border-radius:9px; color:#41586f; }
+.conductor-exterior { display:block; position:relative; max-width:800px; width:100%; padding:0; border:0; background:white; margin:16px auto; cursor:crosshair; }
+.conductor-exterior img { display:block; width:100%; height:auto; }
+.conductor-exterior:focus-visible { outline:3px solid #0b2743; outline-offset:4px; }
+.conductor-marca { position:absolute; display:grid; place-items:center; width:24px; height:24px; border:2px solid #0b2743; border-radius:50%; background:white; color:#0b2743; font-size:13px; font-weight:800; transform:translate(-50%,-50%); pointer-events:none; }

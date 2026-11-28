@@ -6,6 +6,9 @@ import { vehiculosEstacion } from '../data/vehiculosEstacion';
 import ChecklistVehiculos, { revisionVehiculoCompleta, seccionesRevisionVehiculo } from './ChecklistVehiculos';
 import ChecklistEquipos from './ChecklistEquipos';
 import { revisionEquiposCompleta, seccionesRevisionEquipos } from '../services/revisionEquipos';
+import Conductores from './Conductores';
+import { formatosConductores, estadoInicialConductor, revisionConductorCompleta } from '../services/revisionConductores';
+import { generarInformeConductor } from '../services/documentosConductores';
 
 const fechaHoy = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' });
 
@@ -21,6 +24,11 @@ export default function PersonalPlanta() {
   const [vehiculoId, setVehiculoId] = useState('');
   const [revisionesVehiculos, setRevisionesVehiculos] = useState({});
   const [revisionesEquipos, setRevisionesEquipos] = useState({});
+  const [formatoConductorId, setFormatoConductorId] = useState('');
+  const [revisionesConductores, setRevisionesConductores] = useState({});
+  const formatoConductor = formatosConductores.find((formato) => formato.id === formatoConductorId);
+  const revisionConductor = revisionesConductores[formatoConductorId];
+  const conductorListo = revisionConductorCompleta(formatoConductor, revisionConductor);
   const vehiculo = vehiculosEstacion.find((item) => item.id === vehiculoId);
   const revisionVehiculo = revisionesVehiculos[vehiculoId];
   const esChecklistVehiculo = vista === 'checklist' && categoria === 'vehiculos';
@@ -42,8 +50,13 @@ export default function PersonalPlanta() {
       setMensaje('Completa la verificación de todos los elementos.');
       return;
     }
+    if (vista === 'conductores' && !conductorListo) { setMensaje('Completa los datos y estados del formato de conductores. Si hay novedades, registra las observaciones.'); return; }
     setOcupado(true);
     try {
+      if (vista === 'conductores') {
+        const codigo = await generarInformeConductor(formatoConductor, cabecera, revisionConductor);
+        setMensaje(`PDF generado. Código: ${codigo}`); return;
+      }
       const secciones = esChecklistEquipos ? seccionesRevisionEquipos(revisionesEquipos) : esChecklistVehiculo
         ? seccionesRevisionVehiculo(vehiculo, revisionVehiculo)
         : vista === 'checklist' ? [{ titulo: seleccionada.nombre, filas: seleccionada.elementos.map((item) => {
@@ -65,6 +78,7 @@ export default function PersonalPlanta() {
     <div className="portal-opciones">
       <button type="button" aria-pressed={vista === 'checklist'} onClick={() => { setVista('checklist'); setMensaje(''); }}>Check list estación</button>
       <button type="button" aria-pressed={vista === 'emergencias'} onClick={() => { setVista('emergencias'); setMensaje(''); }}>Informe de emergencias</button>
+      <button type="button" aria-pressed={vista === 'conductores'} onClick={() => { setVista('conductores'); setMensaje(''); }}>Conductores</button>
     </div>
     {!vista && <p>Selecciona el documento que vas a diligenciar.</p>}
     {vista && <form className="gestion-formulario" onSubmit={descargar} onInvalidCapture={(event) => { const detalle = event.target.closest('details'); if (detalle) detalle.open = true; }}>
@@ -73,7 +87,10 @@ export default function PersonalPlanta() {
         <label><span>Nombre y grado del responsable</span><input name="responsable" value={cabecera.responsable} onChange={actualizarCabecera} required maxLength={160} /></label>
         <label><span>Turno o guardia</span><input name="turno" value={cabecera.turno} onChange={actualizarCabecera} maxLength={120} /></label>
       </div></section>
-      {vista === 'checklist' ? <section>
+      {vista === 'conductores' ? <Conductores formatoId={formatoConductorId} turno={cabecera.turno} datos={revisionConductor}
+        onFormato={(id) => { setFormatoConductorId(id); setRevisionesConductores((prev) => ({ ...prev, [id]: prev[id] || estadoInicialConductor() })); setMensaje(''); }}
+        onCambiar={(revision) => { setRevisionesConductores((prev) => ({ ...prev, [formatoConductorId]: revision })); setMensaje(''); }}
+      /> : vista === 'checklist' ? <section>
         <h3>Verificación de la estación</h3>
         <div className="portal-opciones categorias">{categoriasEstacion.map((item) => <button type="button" key={item.id} aria-pressed={categoria === item.id} onClick={() => { setCategoria(item.id); setMensaje(''); }}>{item.nombre}</button>)}</div>
         <h3>{seleccionada.nombre}</h3>
@@ -100,7 +117,7 @@ export default function PersonalPlanta() {
         {campo.tipo === 'textarea' ? <textarea required={campo.requerido} value={emergencia[campo.id] || ''} maxLength={10000} onChange={(event) => setEmergencia((prev) => ({ ...prev, [campo.id]: event.target.value }))} />
           : <input type={campo.tipo || 'text'} required={campo.requerido} maxLength={500} value={emergencia[campo.id] || ''} onChange={(event) => setEmergencia((prev) => ({ ...prev, [campo.id]: event.target.value }))} />}
       </label>)}</div></section>}
-      <section><div className="gestion-botones"><button type="submit" disabled={ocupado || (vista === 'checklist' && !checklistListo)}>{ocupado ? 'Generando PDF…' : 'Descargar PDF'}</button></div>
+      <section><div className="gestion-botones"><button type="submit" disabled={ocupado || (vista === 'checklist' && !checklistListo) || (vista === 'conductores' && !conductorListo)}>{ocupado ? 'Generando PDF…' : 'Descargar PDF'}</button></div>
         {mensaje && <p role="status" className="gestion-alerta">{mensaje}</p>}
       </section>
     </form>}
