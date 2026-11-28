@@ -172,3 +172,15 @@
   .gestion-aviso { align-items: flex-start; }
   .gestion-formulario section { border-radius: 15px; }
 }
+.portal-opciones { display:flex; flex-wrap:wrap; gap:12px; margin:0 0 24px; }
+.portal-opciones button { padding:16px 22px; border:1px solid #c3ced9; border-radius:12px; background:white; color:#0b2743; font:inherit; font-weight:700; cursor:pointer; }
+.portal-opciones button[aria-pressed="true"] { background:#0b2743; color:white; border-color:#0b2743; }
+.portal-opciones button:focus-visible { outline:3px solid #b52828; outline-offset:3px; }
+.portal-bienvenida { background:white; padding:28px; border-radius:16px; }
+.planta-panel h2, .planta-panel h3 { color:#0b2743; }
+.planta-elemento { border:1px solid #d7e0e8; border-radius:12px; margin:18px 0; padding:18px; min-width:0; }
+.planta-elemento legend { font-weight:700; padding:0 8px; }
+.gestion-grid textarea, .gestion-grid select { width:100%; box-sizing:border-box; border:1px solid #d7e0e8; border-radius:11px; padding:12px; font:inherit; background:#fbfcfd; color:#172333; }
+.gestion-grid textarea { min-height:100px; resize:vertical; }
+.gestion-grid textarea:focus, .gestion-grid select:focus { outline:2px solid #4c789f; outline-offset:2px; }
+@media(max-width:680px) { .portal-opciones button { flex:1 1 140px; } }

@@ -1,0 +1,79 @@
+import React, { useState } from 'react';
+import { categoriasEstacion, camposEmergencia } from '../data/portalPlanta';
+import { generarDocumentoPlanta } from '../services/documentosPlanta';
+
+const fechaHoy = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' });
+
+export default function PersonalPlanta() {
+  const [vista, setVista] = useState('');
+  const [categoria, setCategoria] = useState(categoriasEstacion[0].id);
+  const [cabecera, setCabecera] = useState(() => ({ fecha: fechaHoy(), responsable: '', turno: '' }));
+  const [respuestas, setRespuestas] = useState({});
+  const [emergencia, setEmergencia] = useState({});
+  const [observaciones, setObservaciones] = useState('');
+  const [mensaje, setMensaje] = useState('');
+  const [ocupado, setOcupado] = useState(false);
+  const seleccionada = categoriasEstacion.find((item) => item.id === categoria);
+  const actualizarCabecera = ({ target }) => setCabecera((prev) => ({ ...prev, [target.name]: target.value }));
+  const responder = (id, campo, valor) => setRespuestas((prev) => ({ ...prev, [id]: { ...prev[id], [campo]: valor } }));
+  const descargar = async (event) => {
+    event.preventDefault();
+    setMensaje('');
+    if (vista === 'checklist' && (!seleccionada.elementos.length || seleccionada.elementos.some((item) => !respuestas[`${categoria}:${item.id}`]?.estado))) {
+      setMensaje('Completa la verificaci�n de todos los elementos.');
+      return;
+    }
+    setOcupado(true);
+    try {
+      const secciones = vista === 'checklist'
+        ? [{ titulo: seleccionada.nombre, filas: seleccionada.elementos.map((item) => {
+          const respuesta = respuestas[`${categoria}:${item.id}`];
+          return [item.nombre, `${respuesta.estado}. Observaciones: ${respuesta.observacion || 'Sin observaciones'}`];
+        }) }, { titulo: 'Observaciones generales', filas: [['Observaciones', observaciones || 'Sin observaciones']] }]
+        : [{ titulo: 'Informaci�n de la atenci�n', filas: camposEmergencia.map((campo) => [campo.nombre, emergencia[campo.id] || 'No registrado']) }];
+      const codigo = await generarDocumentoPlanta({ titulo: vista === 'checklist' ? `Check list estaci�n: ${seleccionada.nombre}` : 'Informe de emergencias', cabecera, secciones });
+      setMensaje(`PDF generado. C�digo: ${codigo}`);
+    } catch (error) {
+      setMensaje('No fue posible descargar el PDF. Revisa tu conexi�n y vuelve a intentarlo.');
+    } finally { setOcupado(false); }
+  };
+
+  return <div className="planta-panel">
+    <h2>Personal de planta</h2>
+    <div className="portal-opciones">
+      <button type="button" aria-pressed={vista === 'checklist'} onClick={() => { setVista('checklist'); setMensaje(''); }}>Check list estaci�n</button>
+      <button type="button" aria-pressed={vista === 'emergencias'} onClick={() => { setVista('emergencias'); setMensaje(''); }}>Informe de emergencias</button>
+    </div>
+    {!vista && <p>Selecciona el documento que vas a diligenciar.</p>}
+    {vista && <form className="gestion-formulario" onSubmit={descargar}>
+      <section><h3>Datos del responsable</h3><div className="gestion-grid">
+        <label><span>Fecha del documento</span><input type="date" name="fecha" value={cabecera.fecha} onChange={actualizarCabecera} required /></label>
+        <label><span>Nombre y grado del responsable</span><input name="responsable" value={cabecera.responsable} onChange={actualizarCabecera} required maxLength={160} /></label>
+        <label><span>Turno o guardia</span><input name="turno" value={cabecera.turno} onChange={actualizarCabecera} maxLength={120} /></label>
+      </div></section>
+      {vista === 'checklist' ? <section>
+        <h3>Verificaci�n de la estaci�n</h3>
+        <div className="portal-opciones categorias">{categoriasEstacion.map((item) => <button type="button" key={item.id} aria-pressed={categoria === item.id} onClick={() => { setCategoria(item.id); setMensaje(''); }}>{item.nombre}</button>)}</div>
+        <h3>{seleccionada.nombre}</h3>
+        {!seleccionada.elementos.length && <p role="status">Listado pendiente de configuraci�n. La descarga se habilitar� cuando se incorporen los elementos definitivos.</p>}
+        {seleccionada.elementos.map((item) => {
+          const id = `${categoria}:${item.id}`;
+          return <fieldset className="planta-elemento" key={id}><legend>{item.nombre}</legend><div className="gestion-grid">
+            <label><span>Resultado de la verificaci�n</span><select required value={respuestas[id]?.estado || ''} onChange={(event) => responder(id, 'estado', event.target.value)}>
+              <option value="">Selecciona un resultado</option>{['Conforme', 'No conforme', 'No aplica'].map((estado) => <option key={estado}>{estado}</option>)}
+            </select></label>
+            <label><span>Observaciones del elemento</span><textarea value={respuestas[id]?.observacion || ''} onChange={(event) => responder(id, 'observacion', event.target.value)} maxLength={3000} /></label>
+          </div></fieldset>;
+        })}
+        <div className="gestion-grid"><label className="gestion-columna-completa"><span>Observaciones generales</span><textarea value={observaciones} onChange={(event) => setObservaciones(event.target.value)} maxLength={10000} /></label></div>
+      </section> : <section><h3>Informaci�n de la emergencia</h3><div className="gestion-grid">{camposEmergencia.map((campo) => <label key={campo.id} className={campo.tipo === 'textarea' ? 'gestion-columna-completa' : ''}>
+        <span>{campo.nombre}{campo.requerido ? ' *' : ''}</span>
+        {campo.tipo === 'textarea' ? <textarea required={campo.requerido} value={emergencia[campo.id] || ''} maxLength={10000} onChange={(event) => setEmergencia((prev) => ({ ...prev, [campo.id]: event.target.value }))} />
+          : <input type={campo.tipo || 'text'} required={campo.requerido} maxLength={500} value={emergencia[campo.id] || ''} onChange={(event) => setEmergencia((prev) => ({ ...prev, [campo.id]: event.target.value }))} />}
+      </label>)}</div></section>}
+      <section><div className="gestion-botones"><button type="submit" disabled={ocupado || (vista === 'checklist' && !seleccionada.elementos.length)}>{ocupado ? 'Generando PDF.' : 'Descargar PDF'}</button></div>
+        {mensaje && <p role="status" className="gestion-alerta">{mensaje}</p>}
+      </section>
+    </form>}
+  </div>;
+}
