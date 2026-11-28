@@ -4,6 +4,8 @@ import { generarDocumentoPlanta } from '../services/documentosPlanta';
 import { generarInformeEmergencia } from '../services/informeEmergencias';
 import { vehiculosEstacion } from '../data/vehiculosEstacion';
 import ChecklistVehiculos, { revisionVehiculoCompleta, seccionesRevisionVehiculo } from './ChecklistVehiculos';
+import ChecklistEquipos from './ChecklistEquipos';
+import { revisionEquiposCompleta, seccionesRevisionEquipos } from '../services/revisionEquipos';
 
 const fechaHoy = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Bogota' });
 
@@ -18,10 +20,12 @@ export default function PersonalPlanta() {
   const [ocupado, setOcupado] = useState(false);
   const [vehiculoId, setVehiculoId] = useState('');
   const [revisionesVehiculos, setRevisionesVehiculos] = useState({});
+  const [revisionesEquipos, setRevisionesEquipos] = useState({});
   const vehiculo = vehiculosEstacion.find((item) => item.id === vehiculoId);
   const revisionVehiculo = revisionesVehiculos[vehiculoId];
   const esChecklistVehiculo = vista === 'checklist' && categoria === 'vehiculos';
-  const checklistListo = esChecklistVehiculo
+  const esChecklistEquipos = vista === 'checklist' && categoria === 'equipos';
+  const checklistListo = esChecklistEquipos ? revisionEquiposCompleta(revisionesEquipos) : esChecklistVehiculo
     ? revisionVehiculoCompleta(vehiculo, revisionVehiculo)
     : seleccionCompleta();
   function seleccionCompleta() {
@@ -40,7 +44,7 @@ export default function PersonalPlanta() {
     }
     setOcupado(true);
     try {
-      const secciones = esChecklistVehiculo
+      const secciones = esChecklistEquipos ? seccionesRevisionEquipos(revisionesEquipos) : esChecklistVehiculo
         ? seccionesRevisionVehiculo(vehiculo, revisionVehiculo)
         : vista === 'checklist' ? [{ titulo: seleccionada.nombre, filas: seleccionada.elementos.map((item) => {
           const respuesta = respuestas[`${categoria}:${item.id}`];
@@ -49,7 +53,7 @@ export default function PersonalPlanta() {
         : [{ titulo: 'Información de la atención', filas: camposEmergencia.map((campo) => [campo.nombre, emergencia[campo.id] || 'No registrado']) }];
       const codigo = vista === 'emergencias'
         ? await generarInformeEmergencia(cabecera, emergencia)
-        : await generarDocumentoPlanta({ titulo: esChecklistVehiculo ? `Check list: ${vehiculo.nombre}` : `Check list estación: ${seleccionada.nombre}`, cabecera, secciones });
+        : await generarDocumentoPlanta({ titulo: esChecklistEquipos ? 'Checklist de equipos - revisión básica' : esChecklistVehiculo ? `Check list: ${vehiculo.nombre}` : `Check list estación: ${seleccionada.nombre}`, cabecera, secciones });
       setMensaje(`PDF generado. Código: ${codigo}`);
     } catch (error) {
       setMensaje('No fue posible descargar el PDF. Revisa tu conexión y vuelve a intentarlo.');
@@ -63,7 +67,7 @@ export default function PersonalPlanta() {
       <button type="button" aria-pressed={vista === 'emergencias'} onClick={() => { setVista('emergencias'); setMensaje(''); }}>Informe de emergencias</button>
     </div>
     {!vista && <p>Selecciona el documento que vas a diligenciar.</p>}
-    {vista && <form className="gestion-formulario" onSubmit={descargar}>
+    {vista && <form className="gestion-formulario" onSubmit={descargar} onInvalidCapture={(event) => { const detalle = event.target.closest('details'); if (detalle) detalle.open = true; }}>
       <section><h3>Datos del responsable</h3><div className="gestion-grid">
         <label><span>Fecha del documento</span><input type="date" name="fecha" value={cabecera.fecha} onChange={actualizarCabecera} required /></label>
         <label><span>Nombre y grado del responsable</span><input name="responsable" value={cabecera.responsable} onChange={actualizarCabecera} required maxLength={160} /></label>
@@ -78,7 +82,7 @@ export default function PersonalPlanta() {
           onSeleccionar={(id) => { setVehiculoId(id); setMensaje(''); }}
           revision={revisionVehiculo}
           onCambiar={(revision) => { setRevisionesVehiculos((prev) => ({ ...prev, [vehiculoId]: revision })); setMensaje(''); }}
-        /> : <>
+        /> : categoria === 'equipos' ? <ChecklistEquipos revisiones={revisionesEquipos} onCambiar={(revisiones) => { setRevisionesEquipos(revisiones); setMensaje(''); }} /> : <>
         {!seleccionada.elementos.length && <p role="status">Listado pendiente de configuración. La descarga se habilitará cuando se incorporen los elementos definitivos.</p>}
         {seleccionada.elementos.map((item) => {
           const id = `${categoria}:${item.id}`;

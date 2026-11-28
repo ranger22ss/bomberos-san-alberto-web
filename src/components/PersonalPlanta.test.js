@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import PersonalPlanta from './PersonalPlanta';
 import { generarDocumentoPlanta } from '../services/documentosPlanta';
+import { equiposEstacion } from '../data/equiposEstacion';
 
 jest.mock('../services/documentosPlanta', () => ({ generarDocumentoPlanta: jest.fn().mockResolvedValue('PRUEBA') }));
 beforeEach(() => { jest.clearAllMocks(); generarDocumentoPlanta.mockResolvedValue('PRUEBA'); });
@@ -57,4 +58,21 @@ test('exporta los veinte elementos y sus cantidades al completar el móvil 01', 
   expect(secciones[1].filas).toHaveLength(16);
   expect(secciones[2].filas).toHaveLength(4);
   expect(secciones[1].filas[0]).toEqual(['1. Botiquín (cantidad esperada: 1)', 'No correcto. Observaciones: Reponer insumo']);
+});
+
+test('descarga un solo documento para los doce equipos, incluyendo los que no se revisaron', async () => {
+  render(<PersonalPlanta />);
+  fireEvent.click(screen.getByRole('button', { name: 'Check list estación' }));
+  fireEvent.click(screen.getByRole('button', { name: 'Equipos' }));
+  fireEvent.change(screen.getByLabelText('Nombre y grado del responsable'), { target: { value: 'Responsable de guardia' } });
+  equiposEstacion.forEach((equipo) => {
+    fireEvent.change(screen.getByLabelText(`Registro de ${equipo.nombre}`), { target: { value: 'no-disponible' } });
+    fireEvent.change(screen.getByLabelText(`Motivo o novedad de ${equipo.nombre}`), { target: { value: 'En revisión por el responsable.' } });
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Descargar PDF' }));
+  await waitFor(() => expect(generarDocumentoPlanta).toHaveBeenCalledTimes(1));
+  const documento = generarDocumentoPlanta.mock.calls[0][0];
+  expect(documento.titulo).toContain('equipos');
+  expect(documento.secciones[1].filas).toHaveLength(12);
+  expect(documento.secciones).toHaveLength(14);
 });

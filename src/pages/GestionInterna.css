@@ -189,3 +189,26 @@
 .gestion-grid textarea { min-height:100px; resize:vertical; }
 .gestion-grid textarea:focus, .gestion-grid select:focus { outline:2px solid #4c789f; outline-offset:2px; }
 @media(max-width:680px) { .portal-opciones button { flex:1 1 140px; } }
+/* Checklists operativos: la misma identidad visual del informe institucional. */
+.planta-panel .gestion-grid label > span { font-size:0.875rem; }
+.checklist-intro { padding:20px 24px; border:1px solid #c8d8e5; border-left:4px solid #b52828; border-radius:12px; background:#f3f7fa; color:#344a60; line-height:1.6; }
+.checklist-intro strong { color:#0b2743; font-size:1.1rem; }
+.checklist-intro p { margin:10px 0 0; }
+.checklist-progreso { padding:16px 20px; background:#0b2743; color:white; border-radius:12px; font-weight:700; }
+.equipo-tarjeta { margin:18px 0; border:1px solid #d7e0e8; border-radius:16px; background:white; overflow:hidden; }
+.equipo-tarjeta > summary { padding:20px; color:#0b2743; background:#f1f5f8; cursor:pointer; font-weight:750; font-size:1.05rem; }
+.equipo-tarjeta > summary small { display:block; margin:7px 0 0 20px; font-size:0.875rem; font-weight:500; color:#546c82; }
+.equipo-tarjeta > summary:focus-visible { outline:3px solid #b52828; outline-offset:-3px; }
+.equipo-contenido { padding:22px; }
+.equipo-indicacion { color:#53667a; line-height:1.6; }
+.equipo-puntos { min-width:0; border:0; margin:22px 0 0; padding:0; }
+.equipo-puntos > legend { font-weight:750; color:#0b2743; margin-bottom:12px; }
+.equipo-puntos[disabled] { opacity:0.5; }
+.equipo-punto { padding:20px 0; border-top:1px solid #e0e7ee; }
+.equipo-punto > p { margin:0 0 15px; font-weight:650; color:#243f59; line-height:1.5; }
+.equipo-punto textarea { min-height:70px; }
+.checklist-vehiculos > .planta-elemento { background:#f1f5f8; border-left:4px solid #b52828; }
+.checklist-vehiculos > .planta-elemento > legend { color:#0b2743; padding:6px 12px; background:white; border-radius:6px; }
+.checklist-vehiculos h4 { padding:14px 18px; background:#0b2743; color:white; border-radius:9px; }
+.checklist-vehiculos .planta-elemento .planta-elemento { border-color:#dce5ec; background:white; }
+@media(max-width:680px) { .equipo-contenido { padding:16px; } .equipo-tarjeta > summary { padding:16px; } .checklist-intro { padding:16px; } }

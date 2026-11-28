@@ -4,7 +4,7 @@ El portal conserva el ingreso de Supabase y la comprobación de usuarios activos
 
 ## Pendientes de Mauricio
 
-- Listados de herramientas, uniformes, equipos, cafetería y extintores. Los vehículos ya están configurados.
+- Listados de herramientas, uniformes, cafetería y extintores. Vehículos y equipos ya están configurados.
 - Campos definitivos del informe de emergencias (hay una base funcional).
 - Nombres y correos de los usuarios autorizados; indicar si todos ingresarán a ambas secciones o si se necesitan permisos diferentes.
 
@@ -15,6 +15,20 @@ Editar `src/data/portalPlanta.js`: cada categoría admite elementos `{ id: 'codi
 Vehículos se configura en `src/data/vehiculosEstacion.js`: Móvil 01 - Despliegue rápido (20 ítems), Móvil 02 - Carrotanque (26) y Móvil 03 - Máquina extintora (48). Cada listado conserva sus ubicaciones, numeración y cantidades esperadas. Las dos entradas de Solkaflam del Móvil 03 permanecen separadas tal como fueron suministradas, y el diámetro pendiente del Móvil 01 no se inventa.
 
 Antes de revisar, se debe seleccionar el vehículo e indicar si está presente. La ausencia inhabilita el checklist completo, borra sus respuestas anteriores y permite descargar únicamente una constancia de no revisión. Si está presente, todos sus elementos requieren “Correcto” o “No correcto”; admite observaciones por elemento y generales. Cada móvil conserva su propio estado temporal y genera su propio PDF con las cantidades esperadas. Estas cantidades no representan un conteo físico realizado.
+
+## Equipos y revisión básica
+
+`src/data/equiposEstacion.js` contiene los doce equipos, todos con cantidad 1. El MAC 3 se identificó por el usuario como una motobomba forestal; el motor de espalda, como una bomba similar a una fumigadora con botón. No se presume modelo, mezcla de combustible, presión, par de apriete ni intervalo técnico de mantenimiento.
+
+El formulario es único para los doce equipos y genera un solo PDF. Cada equipo permite registrar su revisión, su indisponibilidad o su estado fuera de servicio. Los puntos incluyen inspección visual, fijaciones, alimentación, fugas, accesorios y prueba funcional correspondiente. Hay opciones “Correcto”, “No correcto” y “No verificado”; “No aplica” se limita a puntos dependientes del modelo. Toda respuesta distinta de “Correcto” exige una explicación. Una prueba no realizada nunca produce un resultado de funcionamiento comprobado.
+
+La revisión es de guardia: no implica desarme, ajuste de tuercas, reparaciones, pruebas de fuerza o presión ni certificación de aptitud. El manual específico prevalece. Las motobombas se prueban con agua y condiciones de cebado del fabricante. Las herramientas hidráulicas no se inspeccionan buscando fugas con las manos. Los puntos y las pruebas deben adaptarse cuando la estación aporte modelos concretos.
+
+Referencias generales de fabricantes (no equivalen al manual de los modelos de la estación): [Honda - bombas](https://powerequipment.honda.com/pumps/pump-troubleshooting), [HURST - revisión y mantenimiento](https://www.jawsoflife.com/posts/lets-talk-tool-maintenance), [STIHL - seguridad de motosierras](https://www.stihlusa.com/content/dam/stihl/vu/us/en/download-files/pdf-files/safety-manuals/Chainsaw-Safety-Manual_1.pdf).
+
+## Presentación de los checklists
+
+Todos los checklists usan `documentosChecklist.js`, reexportado por `documentosPlanta.js` para conservar las llamadas existentes. El PDF utiliza membrete, tablas con filas alternas, estados identificados por texto y color, resumen de verificaciones, títulos repetidos en continuaciones y firma. Las observaciones largas continúan en páginas adicionales sin perder texto. La apariencia del portal se ajusta a esa misma identidad institucional.
 
 Los usuarios se crean en Supabase Authentication y se autorizan con su UUID en la tabla existente `web_internal_users`; consultar `supabase/web_internal_access.sql`. No colocar contraseñas, listas de correos ni claves administrativas en el frontend. Esta entrega mantiene los mismos permisos para los usuarios ya autorizados, sin crear cuentas ni ampliar la lista de personas con acceso.
 

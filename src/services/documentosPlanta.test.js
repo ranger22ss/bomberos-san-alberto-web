@@ -6,7 +6,7 @@ jest.mock('./documentosInternos', () => ({ cargarLogo: jest.fn().mockResolvedVal
 test('continúa narraciones largas en nuevas páginas y numera todo el documento', async () => {
   let paginas = 1;
   const doc = {};
-  ['setFillColor', 'rect', 'addImage', 'setTextColor', 'setFont', 'setFontSize', 'text', 'setDrawColor', 'setLineWidth', 'line', 'setPage', 'save'].forEach((metodo) => { doc[metodo] = jest.fn(); });
+  ['setFillColor', 'rect', 'roundedRect', 'addImage', 'setTextColor', 'setFont', 'setFontSize', 'text', 'setDrawColor', 'setLineWidth', 'line', 'setPage', 'setProperties', 'save'].forEach((metodo) => { doc[metodo] = jest.fn(); });
   doc.splitTextToSize = (texto) => texto === 'texto largo' ? Array(160).fill('línea') : [texto];
   doc.addPage = jest.fn(() => { paginas += 1; });
   doc.getNumberOfPages = () => paginas;
@@ -15,5 +15,5 @@ test('continúa narraciones largas en nuevas páginas y numera todo el documento
   expect(paginas).toBeGreaterThan(2);
   expect(doc.setPage).toHaveBeenCalledTimes(paginas);
   expect(doc.save).toHaveBeenCalledWith('CBVSA-PRUEBA.pdf');
-  expect(doc.text).toHaveBeenCalledWith(`Página ${paginas} de ${paginas}`, 193, 282, { align: 'right' });
+  expect(doc.text).toHaveBeenCalledWith(`Página ${paginas} de ${paginas}`, 192, 281, { align: 'right' });
 });
