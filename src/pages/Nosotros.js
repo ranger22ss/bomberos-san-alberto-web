@@ -1,21 +1,23 @@
 import React, { useState, useEffect, useRef } from "react";
+import dianaImage from '../assets/diana.webp';
+import giscelaImage from '../assets/giscela.webp';
 import './Nosotros.css'; // Asegúrate de que esta ruta sea correcta
 
 // Importa tus imágenes aquí
-import maritzaImage from '../assets/barrionuevo.png';
-import joseImage from '../assets/barrionuevo2.png';
-import mauricioImage from '../assets/monroy2.png';
-import angelImage from '../assets/fuentes.png';
-import nathaliaImage from '../assets/monroy3.jpg';
-import javierImage from '../assets/monroy.jpg';
-import ChanagaImage from '../assets/chanaga.png';
-import martinezImage from '../assets/martinez.png';
-import SierraImage from '../assets/sierra.png';
-import VeraImage from '../assets/vera.jpg';
-import MoralesImage from '../assets/morales.jpg';
-import GermanImage from '../assets/german.jpg';
-import JorgeImage from '../assets/jorge.jpg';
-import NavasImage from '../assets/navas.jpg';
+import maritzaImage from '../assets/barrionuevo.webp';
+import joseImage from '../assets/barrionuevo2.webp';
+import mauricioImage from '../assets/monroy2.webp';
+import angelImage from '../assets/fuentes.webp';
+import nathaliaImage from '../assets/monroy3.webp';
+import javierImage from '../assets/monroy.webp';
+import ChanagaImage from '../assets/chanaga.webp';
+import martinezImage from '../assets/martinez.webp';
+import SierraImage from '../assets/sierra.webp';
+import VeraImage from '../assets/vera.webp';
+import MoralesImage from '../assets/morales.webp';
+import GermanImage from '../assets/german.webp';
+import JorgeImage from '../assets/jorge.webp';
+
 
 const equipoCategorizado = {
     "Comandancia": [
@@ -52,17 +54,17 @@ const equipoCategorizado = {
         {
             "nombre": "Giscela Fernanda Becerra Torrado",
             "cargo": "Auxiliar administrativa",
-            "foto": null,
-            "biografia": "Auxiliar administrativa del Cuerpo de Bomberos Voluntarios de San Alberto.",
+            "foto": giscelaImage,
+            "biografia": "Apoya la organización documental y el desarrollo de las actividades administrativas de la institución. Su función comprende el registro y la actualización de información, el seguimiento de trámites y el apoyo a la atención de solicitudes. Con una gestión ordenada y coordinada con el equipo administrativo, contribuye a que los procesos internos acompañen de manera oportuna el servicio bomberil.",
             "rangoIcono": null
         }
     ],
     "Equipo profesional": [
         {
             "nombre": "Diana Martínez",
-            "cargo": "Contadora",
-            "foto": null,
-            "biografia": "Integra el equipo profesional de la institución en el área contable.",
+            "cargo": "Fiscal",
+            "foto": dianaImage,
+            "biografia": "Ejerce la fiscalización de la gestión institucional, con atención al manejo de los recursos y al cumplimiento de las disposiciones internas. Su labor se orienta a revisar los soportes de la gestión, advertir novedades y promover prácticas transparentes y responsables. Desde este cargo contribuye al cuidado del patrimonio y a la confianza en el trabajo del Cuerpo de Bomberos.",
             "rangoIcono": "✍️"
         },
         {
@@ -119,7 +121,7 @@ const equipoCategorizado = {
         {
             "nombre": "Cristian Navas",
             "cargo": "Bombero Operativo",
-            "foto": NavasImage,
+            "foto": null,
             "biografia": "Bombero capacitado y conductor habilitado para manejar máquina extintora. Cuenta con sólida experiencia en emergencias, destacándose por su responsabilidad y precisión al momento de conducir bajo presión.",
             "rangoIcono": "🧑‍🚒"
         },
@@ -143,6 +145,34 @@ const equipoCategorizado = {
             "foto": VeraImage,
             "biografia": "Miembro activo del equipo. Participa con disposición en las actividades operativas y está en constante proceso de formación.",
             "rangoIcono": "👩‍🚒"
+        },
+        {
+            "nombre": "Erick Santiago Riaño León",
+            "cargo": "Conductor",
+            "foto": null,
+            "rangoIcono": null,
+            "biografia": "Se incorpora al personal operativo como conductor. Su función es apoyar la movilización del personal y de los recursos de la estación, siguiendo las indicaciones del mando y priorizando la seguridad durante los desplazamientos. Participa en el alistamiento básico del vehículo y en el reporte de novedades, como parte de la preparación necesaria para responder a las emergencias."
+        },
+        {
+            "nombre": "Jaime Andrés Almeyda Delgado",
+            "cargo": "Conductor",
+            "foto": null,
+            "rangoIcono": null,
+            "biografia": "Integra el equipo operativo en el área de conducción. Su labor se orienta al traslado seguro del personal y de los equipos, al cuidado de los vehículos asignados y a la coordinación con los responsables del servicio. El seguimiento de las revisiones básicas y la comunicación oportuna de novedades forman parte de su aporte a la disponibilidad de los recursos de la estación."
+        },
+        {
+            "nombre": "Diego Fernando Leal Hernández",
+            "cargo": "Conductor",
+            "foto": null,
+            "rangoIcono": null,
+            "biografia": "Se vincula al personal operativo como conductor, con funciones de apoyo a los desplazamientos y a la movilización de recursos durante los servicios institucionales. Participa en la preparación del vehículo, la revisión básica antes de salir y el reporte de las condiciones encontradas. Su trabajo debe mantenerse coordinado con el mando, con atención al cuidado del equipo y a la seguridad de las personas."
+        },
+        {
+            "nombre": "Faider Stiven Barrera",
+            "cargo": "Aspirante",
+            "foto": null,
+            "rangoIcono": null,
+            "biografia": "Inicia su proceso de formación y adaptación a la vida institucional como aspirante. Su participación se desarrolla en las actividades autorizadas y bajo la orientación del personal responsable, de acuerdo con su etapa de aprendizaje. Este proceso busca fortalecer la disciplina, el trabajo en equipo, la prevención y el compromiso con la comunidad, antes de asumir funciones que requieran preparación y autorización específicas."
         }
     ]
 };

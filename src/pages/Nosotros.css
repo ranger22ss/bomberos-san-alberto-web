@@ -678,3 +678,9 @@ body.no-scroll {
 .nosotros-page-wrapper .modal-nombre, .nosotros-page-wrapper .modal-cargo { text-align:center; overflow-wrap:anywhere; }
 @media(max-width:576px) { .nosotros-page-wrapper .equipo-grid { gap:18px; } .nosotros-page-wrapper .miembro-card { flex-basis:100%; width:100%; max-width:320px; min-height:240px; } }
 .nosotros-page-wrapper .talento-contenido.expanded { max-height:none; }
+/* Retratos completos, sin recortar rostros ni las fotografías actualizadas. */
+.nosotros-page-wrapper .miembro-card .miembro-foto-container { width:138px; height:174px; margin:0 auto 18px; }
+.nosotros-page-wrapper .miembro-foto { border-radius:14px; object-fit:contain; object-position:center; background:#173e87; }
+.nosotros-page-wrapper .miembro-card { min-height:326px; }
+.nosotros-page-wrapper .modal-foto { width:180px; height:226px; border-radius:14px; object-fit:contain; object-position:center; background:#173e87; }
+.nosotros-page-wrapper .miembro-foto, .nosotros-page-wrapper .modal-foto { box-sizing:border-box; }
