@@ -1,6 +1,6 @@
 import { cargarLogo, crearCodigo, obtenerJsPDF } from './documentosInternos';
 
-// Texto dividido por l�neas para admitir listados y narraciones de varias p�ginas.
+// Texto dividido por líneas para admitir listados y narraciones de varias páginas.
 export async function generarDocumentoPlanta({ titulo, cabecera, secciones }) {
   const JsPDF = obtenerJsPDF();
   const doc = new JsPDF({ unit: 'mm', format: 'a4' });
@@ -34,8 +34,8 @@ export async function generarDocumentoPlanta({ titulo, cabecera, secciones }) {
   const paginas = doc.getNumberOfPages();
   for (let numero = 1; numero <= paginas; numero += 1) {
     doc.setPage(numero); doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(70);
-    doc.text(`C�digo: ${codigo}`, 18, 282);
-    doc.text(`P�gina ${numero} de ${paginas}`, 193, 282, { align: 'right' });
+    doc.text(`Código: ${codigo}`, 18, 282);
+    doc.text(`Página ${numero} de ${paginas}`, 193, 282, { align: 'right' });
   }
   doc.save(`${codigo}.pdf`);
   return codigo;

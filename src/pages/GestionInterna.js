@@ -55,7 +55,7 @@ function GestionInterna() {
 
     setSesion(session);
     setAutorizado(!error && Boolean(data));
-    setMensajeAcceso(error ? 'No fue posible verificar la autorizaci�n. Int�ntalo nuevamente.' : '');
+    setMensajeAcceso(error ? 'No fue posible verificar la autorización. Inténtalo nuevamente.' : '');
     setCargandoAcceso(false);
   }, []);
 
@@ -79,7 +79,7 @@ function GestionInterna() {
     setCargandoAcceso(true);
     const { data, error } = await supabase.auth.signInWithPassword({ email: correo.trim(), password: clave });
     if (error) {
-      setMensajeAcceso('El correo o la contrase�a no son correctos.');
+      setMensajeAcceso('El correo o la contraseña no son correctos.');
       setCargandoAcceso(false);
       return;
     }
@@ -96,11 +96,11 @@ function GestionInterna() {
     event.preventDefault();
     setMensajeAcceso('');
     if (nuevaClave.length < 8) {
-      setMensajeAcceso('La contrase�a debe tener al menos 8 caracteres.');
+      setMensajeAcceso('La contraseña debe tener al menos 8 caracteres.');
       return;
     }
     if (nuevaClave !== confirmarClave) {
-      setMensajeAcceso('Las contrase�as no coinciden.');
+      setMensajeAcceso('Las contraseñas no coinciden.');
       return;
     }
 
@@ -108,7 +108,7 @@ function GestionInterna() {
     const { error } = await supabase.auth.updateUser({ password: nuevaClave });
     setCargandoAcceso(false);
     if (error) {
-      setMensajeAcceso('No fue posible guardar la contrase�a. Abre nuevamente el enlace de invitaci�n.');
+      setMensajeAcceso('No fue posible guardar la contraseña. Abre nuevamente el enlace de invitación.');
       return;
     }
 
@@ -134,10 +134,10 @@ function GestionInterna() {
       const codigo = tipo === 'solicitud'
         ? await generarSolicitudInspeccion(datos)
         : await generarConstanciaTramite(datos);
-      setMensajeDocumento(`Documento generado correctamente. C�digo: ${codigo}`);
+      setMensajeDocumento(`Documento generado correctamente. Código: ${codigo}`);
     } catch (error) {
       console.error(error);
-      setMensajeDocumento('No fue posible generar el documento. Revisa los datos e int�ntalo nuevamente.');
+      setMensajeDocumento('No fue posible generar el documento. Revisa los datos e inténtalo nuevamente.');
     } finally {
       setGenerando('');
     }
@@ -149,14 +149,14 @@ function GestionInterna() {
   };
 
   if (cargandoAcceso) {
-    return <div className="gestion-cargando"><Flame /><span>Verificando acceso institucional.</span></div>;
+    return <div className="gestion-cargando"><Flame /><span>Verificando acceso institucional…</span></div>;
   }
 
   if (!supabaseConfigurado && !modoVistaPrevia) {
     return (
       <div className="gestion-acceso-wrapper">
-        <div className="gestion-login"><ShieldCheck size={42} /><h1>Configuraci�n pendiente</h1>
-          <p>El acceso institucional todav�a no est� conectado. Configura las variables seguras de Supabase en el alojamiento.</p></div>
+        <div className="gestion-login"><ShieldCheck size={42} /><h1>Configuración pendiente</h1>
+          <p>El acceso institucional todavía no está conectado. Configura las variables seguras de Supabase en el alojamiento.</p></div>
       </div>
     );
   }
@@ -167,14 +167,14 @@ function GestionInterna() {
         <form className="gestion-login" onSubmit={guardarNuevaClave}>
           <div className="gestion-login-icon"><LockKeyhole /></div>
           <span className="gestion-eyebrow">Primer ingreso</span>
-          <h1>Crea tu contrase�a</h1>
-          <p>Esta contrase�a servir� para ingresar desde cualquier dispositivo.</p>
+          <h1>Crea tu contraseña</h1>
+          <p>Esta contraseña servirá para ingresar desde cualquier dispositivo.</p>
           {mensajeAcceso && <div className="gestion-alerta error">{mensajeAcceso}</div>}
-          <label htmlFor="gestion-nueva-clave">Nueva contrase�a</label>
+          <label htmlFor="gestion-nueva-clave">Nueva contraseña</label>
           <input id="gestion-nueva-clave" type="password" minLength="8" value={nuevaClave} onChange={(e) => setNuevaClave(e.target.value)} required autoComplete="new-password" />
-          <label htmlFor="gestion-confirmar-clave">Confirmar contrase�a</label>
+          <label htmlFor="gestion-confirmar-clave">Confirmar contraseña</label>
           <input id="gestion-confirmar-clave" type="password" minLength="8" value={confirmarClave} onChange={(e) => setConfirmarClave(e.target.value)} required autoComplete="new-password" />
-          <button type="submit"><ShieldCheck size={19} /> Guardar contrase�a y continuar</button>
+          <button type="submit"><ShieldCheck size={19} /> Guardar contraseña y continuar</button>
         </form>
       </div>
     );
@@ -185,15 +185,15 @@ function GestionInterna() {
       <div className="gestion-acceso-wrapper">
         <form className="gestion-login" onSubmit={iniciarSesion}>
           <div className="gestion-login-icon"><LockKeyhole /></div>
-          <span className="gestion-eyebrow">�rea exclusiva CBVSA</span>
-          <h1>Gesti�n documental</h1>
+          <span className="gestion-eyebrow">Área exclusiva CBVSA</span>
+          <h1>Gestión documental</h1>
           <p>Ingresa con la cuenta institucional autorizada.</p>
-          {sesion && !autorizado && <div className="gestion-alerta error">Esta cuenta no tiene autorizaci�n para ingresar.</div>}
+          {sesion && !autorizado && <div className="gestion-alerta error">Esta cuenta no tiene autorización para ingresar.</div>}
           {mensajeAcceso && <div className="gestion-alerta error">{mensajeAcceso}</div>}
           {!sesion && <>
             <label htmlFor="gestion-correo">Correo institucional</label>
             <input id="gestion-correo" type="email" value={correo} onChange={(e) => setCorreo(e.target.value)} required autoComplete="username" />
-            <label htmlFor="gestion-clave">Contrase�a</label>
+            <label htmlFor="gestion-clave">Contraseña</label>
             <input id="gestion-clave" type="password" value={clave} onChange={(e) => setClave(e.target.value)} required autoComplete="current-password" />
             <button type="submit"><ShieldCheck size={19} /> Ingresar de forma segura</button>
           </>}
@@ -208,11 +208,11 @@ function GestionInterna() {
     <div className="gestion-interna">
       <header className="gestion-topbar">
         <div><span className="gestion-eyebrow">Portal privado institucional</span><h1>Generador de documentos bomberiles</h1></div>
-        <button type="button" onClick={cerrarSesion}><LogOut size={18} /> Cerrar sesi�n</button>
+        <button type="button" onClick={cerrarSesion}><LogOut size={18} /> Cerrar sesión</button>
       </header>
 
       <main className="gestion-contenido">
-        <div className="gestion-aviso"><ShieldCheck /><div><strong>Informaci�n temporal y protegida</strong><span>Los datos solo se utilizan para crear los archivos en este dispositivo. Al recargar o cerrar la p�gina se eliminan.</span></div></div>
+        <div className="gestion-aviso"><ShieldCheck /><div><strong>Información temporal y protegida</strong><span>Los datos solo se utilizan para crear los archivos en este dispositivo. Al recargar o cerrar la página se eliminan.</span></div></div>
 
 <nav className="portal-opciones" aria-label="Secciones del portal privado"><button type="button" aria-pressed={seccionPortal === 'inspecciones'} onClick={() => setSeccionPortal('inspecciones')}>Inspecciones</button><button type="button" aria-pressed={seccionPortal === 'planta'} onClick={() => setSeccionPortal('planta')}>Personal de planta</button></nav>
         {!seccionPortal && <section className="portal-bienvenida"><h2>Bienvenido al portal privado</h2><p>Selecciona Inspecciones o Personal de planta para comenzar.</p></section>}
@@ -221,12 +221,12 @@ function GestionInterna() {
           <section>
             <div className="gestion-seccion-titulo"><FileText /><div><span>Paso 1</span><h2>Datos de la solicitud</h2></div></div>
             <div className="gestion-grid">
-              <label><span>Lugar de expedici�n</span><input name="lugar" value={datos.lugar} onChange={actualizarDato} required /></label>
+              <label><span>Lugar de expedición</span><input name="lugar" value={datos.lugar} onChange={actualizarDato} required /></label>
               <label><span>Fecha</span><input type="date" name="fechaSolicitud" value={datos.fechaSolicitud} onChange={actualizarDato} required /></label>
               <label className="gestion-columna-completa"><span>Nombre completo del solicitante</span><input name="solicitante" value={datos.solicitante} onChange={actualizarDato} required /></label>
-              <label><span>C�dula de ciudadan�a</span><input name="cedula" value={datos.cedula} onChange={actualizarDato} inputMode="numeric" required /></label>
+              <label><span>Cédula de ciudadanía</span><input name="cedula" value={datos.cedula} onChange={actualizarDato} inputMode="numeric" required /></label>
               <label><span>Expedida en</span><input name="expedidaEn" value={datos.expedidaEn} onChange={actualizarDato} required /></label>
-              <label><span>N�mero celular</span><input name="celular" value={datos.celular} onChange={actualizarDato} inputMode="tel" required /></label>
+              <label><span>Número celular</span><input name="celular" value={datos.celular} onChange={actualizarDato} inputMode="tel" required /></label>
               <label><span>Municipio</span><input name="municipio" value={datos.municipio} onChange={actualizarDato} required /></label>
             </div>
           </section>
@@ -236,8 +236,8 @@ function GestionInterna() {
             <div className="gestion-grid">
               <label className="gestion-columna-completa"><span>Nombre del establecimiento</span><input name="nombreEstablecimiento" value={datos.nombreEstablecimiento} onChange={actualizarDato} required /></label>
               <label><span>NIT</span><input name="nit" value={datos.nit} onChange={actualizarDato} required /></label>
-              <label><span>Actividad econ�mica</span><input name="actividadEconomica" value={datos.actividadEconomica} onChange={actualizarDato} required /></label>
-              <label className="gestion-columna-completa"><span>Direcci�n donde se realizar� la visita</span><input name="direccion" value={datos.direccion} onChange={actualizarDato} required /></label>
+              <label><span>Actividad económica</span><input name="actividadEconomica" value={datos.actividadEconomica} onChange={actualizarDato} required /></label>
+              <label className="gestion-columna-completa"><span>Dirección donde se realizará la visita</span><input name="direccion" value={datos.direccion} onChange={actualizarDato} required /></label>
               <label><span>Barrio</span><input name="barrio" value={datos.barrio} onChange={actualizarDato} required /></label>
               <label><span>Metros cuadrados del establecimiento</span><input type="number" min="1" step="0.01" name="metrosCuadrados" value={datos.metrosCuadrados} onChange={actualizarDato} required /></label>
             </div>
@@ -245,10 +245,10 @@ function GestionInterna() {
 
           <section className="gestion-generacion">
             <div className="gestion-seccion-titulo"><Download /><div><span>Paso 3</span><h2>Generar documentos</h2></div></div>
-            <p>Revisa la informaci�n. Cada PDF incluir� membrete institucional, fecha y c�digo �nico de identificaci�n.</p>
+            <p>Revisa la información. Cada PDF incluirá membrete institucional, fecha y código único de identificación.</p>
             <div className="gestion-botones">
-              <button type="submit" value="solicitud" disabled={Boolean(generando)}><FileText />{generando === 'solicitud' ? 'Generando.' : 'Descargar solicitud'}</button>
-              <button type="submit" value="constancia" className="constancia" disabled={Boolean(generando)}><FileCheck2 />{generando === 'constancia' ? 'Generando.' : 'Descargar constancia'}</button>
+              <button type="submit" value="solicitud" disabled={Boolean(generando)}><FileText />{generando === 'solicitud' ? 'Generando…' : 'Descargar solicitud'}</button>
+              <button type="submit" value="constancia" className="constancia" disabled={Boolean(generando)}><FileCheck2 />{generando === 'constancia' ? 'Generando…' : 'Descargar constancia'}</button>
             </div>
             {mensajeDocumento && <div className="gestion-alerta correcto">{mensajeDocumento}</div>}
           </section>
