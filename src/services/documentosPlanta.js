@@ -10,7 +10,7 @@ export async function generarDocumentoPlanta({ titulo, cabecera, secciones }) {
   const membrete = () => {
     doc.setFillColor(11, 39, 67); doc.rect(10, 10, 190, 31, 'F');
     doc.setFillColor(255, 255, 255); doc.rect(14, 13, 26, 25, 'F');
-    doc.addImage(logo, 'PNG', 16, 14, 22, 22);
+    doc.addImage(logo, 'PNG', 16, 14, 22, 22, undefined, 'FAST');
     doc.setTextColor(255); doc.setFont('helvetica', 'bold'); doc.setFontSize(11);
     doc.text('CUERPO DE BOMBEROS VOLUNTARIOS', 116, 23, { align: 'center' });
     doc.text('SAN ALBERTO - CESAR', 116, 30, { align: 'center' });
@@ -28,7 +28,16 @@ export async function generarDocumentoPlanta({ titulo, cabecera, secciones }) {
   };
   membrete(); linea(titulo.toUpperCase(), true);
   linea(`Fecha: ${cabecera.fecha}`); linea(`Responsable: ${cabecera.responsable}`); linea(`Turno o guardia: ${cabecera.turno || 'No registrado'}`);
-  secciones.forEach((seccion) => { linea(seccion.titulo, true); seccion.filas.forEach(([etiqueta, valor]) => { linea(etiqueta, true); linea(valor); }); });
+  secciones.forEach((seccion) => {
+    if (y > 231) { doc.addPage(); membrete(); }
+    linea(seccion.titulo, true);
+    seccion.filas.forEach(([etiqueta, valor]) => {
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
+      const altoEtiqueta = doc.splitTextToSize(String(etiqueta), 174).length * 5 + 3;
+      if (y + altoEtiqueta + 8 > 263) { doc.addPage(); membrete(); }
+      linea(etiqueta, true); linea(valor);
+    });
+  });
   if (y > 239) { doc.addPage(); membrete(); }
   y += 12; linea('Firma del responsable: __________________________________');
   const paginas = doc.getNumberOfPages();

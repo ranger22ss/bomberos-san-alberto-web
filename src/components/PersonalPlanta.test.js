@@ -1,8 +1,9 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import PersonalPlanta from './PersonalPlanta';
 import { generarDocumentoPlanta } from '../services/documentosPlanta';
 
 jest.mock('../services/documentosPlanta', () => ({ generarDocumentoPlanta: jest.fn().mockResolvedValue('PRUEBA') }));
+beforeEach(() => { jest.clearAllMocks(); generarDocumentoPlanta.mockResolvedValue('PRUEBA'); });
 
 test('muestra las seis categorías y bloquea un checklist sin listado definitivo', () => {
   render(<PersonalPlanta />);
@@ -20,4 +21,40 @@ test('exige responsable y campos básicos en el informe de emergencias', () => {
   expect(screen.getByLabelText('Nombre y grado del responsable')).toBeRequired();
   expect(screen.getByLabelText('Descripción de lo ocurrido *')).toBeRequired();
   expect(screen.getByRole('button', { name: 'Descargar PDF' })).toBeEnabled();
+});
+
+test('genera constancia del móvil ausente sin trasladar ese estado a otro vehículo', async () => {
+  render(<PersonalPlanta />);
+  fireEvent.click(screen.getByRole('button', { name: 'Check list estación' }));
+  fireEvent.change(screen.getByLabelText('Nombre y grado del responsable'), { target: { value: 'Responsable de prueba' } });
+  fireEvent.change(screen.getByLabelText('Vehículo a verificar'), { target: { value: 'movil-01' } });
+  fireEvent.click(screen.getByLabelText('El vehículo no se encuentra en la institución'));
+  fireEvent.click(screen.getByRole('button', { name: 'Descargar PDF' }));
+  await waitFor(() => expect(generarDocumentoPlanta).toHaveBeenCalledTimes(1));
+  const documento = generarDocumentoPlanta.mock.calls[0][0];
+  expect(documento.titulo).toContain('Móvil 01');
+  expect(JSON.stringify(documento.secciones)).toContain('No se realizó la verificación');
+  await screen.findByText('PDF generado. Código: PRUEBA');
+  fireEvent.change(screen.getByLabelText('Vehículo a verificar'), { target: { value: 'movil-02' } });
+  expect(screen.getByLabelText('El vehículo no se encuentra en la institución')).not.toBeChecked();
+  expect(screen.getByRole('button', { name: 'Descargar PDF' })).toBeDisabled();
+});
+
+test('exporta los veinte elementos y sus cantidades al completar el móvil 01', async () => {
+  render(<PersonalPlanta />);
+  fireEvent.click(screen.getByRole('button', { name: 'Check list estación' }));
+  fireEvent.change(screen.getByLabelText('Nombre y grado del responsable'), { target: { value: 'Responsable de prueba' } });
+  fireEvent.change(screen.getByLabelText('Vehículo a verificar'), { target: { value: 'movil-01' } });
+  fireEvent.click(screen.getByLabelText('El vehículo sí se encuentra en la institución'));
+  const resultados = screen.getAllByRole('combobox').filter((item) => item !== screen.getByLabelText('Vehículo a verificar'));
+  expect(resultados).toHaveLength(20);
+  resultados.forEach((item) => fireEvent.change(item, { target: { value: 'Correcto' } }));
+  fireEvent.change(screen.getByLabelText('Resultado de Botiquín'), { target: { value: 'No correcto' } });
+  fireEvent.change(screen.getByLabelText('Observaciones de Botiquín'), { target: { value: 'Reponer insumo' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Descargar PDF' }));
+  await waitFor(() => expect(generarDocumentoPlanta).toHaveBeenCalledTimes(1));
+  const secciones = generarDocumentoPlanta.mock.calls[0][0].secciones;
+  expect(secciones[1].filas).toHaveLength(16);
+  expect(secciones[2].filas).toHaveLength(4);
+  expect(secciones[1].filas[0]).toEqual(['1. Botiquín (cantidad esperada: 1)', 'No correcto. Observaciones: Reponer insumo']);
 });

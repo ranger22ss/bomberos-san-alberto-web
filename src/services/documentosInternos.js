@@ -20,9 +20,10 @@ export const cargarLogo = () => new Promise((resolve, reject) => {
   const imagen = new Image();
   imagen.onload = () => {
     const canvas = document.createElement('canvas');
-    canvas.width = imagen.naturalWidth;
-    canvas.height = imagen.naturalHeight;
-    canvas.getContext('2d').drawImage(imagen, 0, 0);
+    const escala = Math.min(1, 640 / imagen.naturalWidth, 640 / imagen.naturalHeight);
+    canvas.width = Math.max(1, Math.round(imagen.naturalWidth * escala));
+    canvas.height = Math.max(1, Math.round(imagen.naturalHeight * escala));
+    canvas.getContext('2d').drawImage(imagen, 0, 0, canvas.width, canvas.height);
     resolve(canvas.toDataURL('image/png'));
   };
   imagen.onerror = reject;
