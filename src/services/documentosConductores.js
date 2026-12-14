@@ -1,5 +1,5 @@
 import { cargarLogo, crearCodigo, obtenerJsPDF } from './documentosInternos';
-import { revisionConductorCompleta } from './revisionConductores';
+import { nivelesCombustible, revisionConductorCompleta } from './revisionConductores';
 import escudoColombia from '../assets/conductores-colombia.png';
 import esquemaExterior from '../assets/conductores-exterior.jpeg';
 
@@ -99,6 +99,9 @@ export function dibujarInformeConductor(doc, imagenes, codigo, formato, cabecera
     encabezado('DOCUMENTACIÓN DE LA MÁQUINA');
     tabla(['Documento', 'SI', 'NO'], formato.documentos.map((campo) => ({ celdas: [campo.label, datos.documentos[campo.id] === 'SI' ? 'X' : '', datos.documentos[campo.id] === 'NO' ? 'X' : ''], subrayado: datos.documentos[campo.id] === 'NA' })), [160, 15, 15]);
   }
+  encabezado('COMANDO - NIVEL DE COMBUSTIBLE');
+  tabla(null, [['Vehículo', datos.vehiculoCombustible || 'No registrado']], [45, 145]);
+  tabla(nivelesCombustible, [nivelesCombustible.map((nivel) => datos.nivelCombustible === nivel ? 'X' : '')], [38, 38, 38, 38, 38]);
   formato.secciones.forEach((seccion) => {
     encabezado(seccion.titulo, true);
     tabla(['ELEMENTOS DE OPERACIÓN', 'C', 'NC'], seccion.items.map((item) => ({ celdas: [item.label, datos.estados[item.id] === 'C' ? 'X' : '', datos.estados[item.id] === 'NC' ? 'X' : ''], subrayado: datos.estados[item.id] === 'NA' })), [160, 15, 15]);
