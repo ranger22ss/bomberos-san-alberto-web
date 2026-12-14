@@ -1,6 +1,6 @@
 import React from 'react';
 import exterior from '../assets/conductores-exterior.jpeg';
-import { formatosConductores, estadoInicialConductor, filasVaciasExterior, filasVaciasConclusiones } from '../services/revisionConductores';
+import { nivelesCombustible, formatosConductores, estadoInicialConductor, filasVaciasExterior, filasVaciasConclusiones } from '../services/revisionConductores';
 
 export default function Conductores({ formatoId, onFormato, datos, onCambiar, turno = '' }) {
   const formato = formatosConductores.find((item) => item.id === formatoId);
@@ -33,7 +33,11 @@ export default function Conductores({ formatoId, onFormato, datos, onCambiar, tu
       <div className="gestion-grid">{(formato.id === 'maquina' ? formato.campos.slice(0, 6) : formato.campos).map((item) => campo(item))}</div>
       {formato.entregaEsporadica && <><h4>{formato.entregaEsporadica}</h4><div className="gestion-grid">{formato.campos.slice(6).map((item) => campo(item))}</div></>}
       {formato.documentos.length > 0 && <><h4>DOCUMENTACIÓN DE LA MÁQUINA</h4><div className="gestion-grid">{formato.documentos.map((item) => campo(item, 'documentos'))}</div></>}
-      <p className="conductor-convenciones">C: Cumple · NC: No cumple{formato.permiteNA ? ' · No aplica: se subraya el elemento en el PDF.' : ''}</p>
+      <fieldset className="conductor-seccion"><legend>Comando - Nivel de combustible</legend>
+<div className="gestion-grid"><label><span>Vehículo revisado *</span><select required value={revision.vehiculoCombustible || ''} onChange={(event) => onCambiar({ ...revision, vehiculoCombustible: event.target.value })}><option value="">Selecciona el vehículo</option>{['Móvil 01 - Despliegue rápido', 'Móvil 02 - Carrotanque', 'Móvil 03 - Máquina extintora', 'Móvil 04 - Camioneta de estacas'].map((nombre) => <option key={nombre}>{nombre}</option>)}</select></label></div>
+{nivelesCombustible.map((nivel) => <label key={nivel} style={{ display: 'inline-block', marginRight: 20 }}><input type="radio" name="nivel-combustible" required checked={revision.nivelCombustible === nivel} onChange={() => onCambiar({ ...revision, nivelCombustible: nivel })} /> {nivel}</label>)}
+</fieldset>
+<p className="conductor-convenciones">C: Cumple · NC: No cumple{formato.permiteNA ? ' · No aplica: se subraya el elemento en el PDF.' : ''}</p>
       {formato.secciones.map((seccion) => <fieldset className="conductor-seccion" key={seccion.origen}><legend>{seccion.titulo}</legend><div className="conductor-tabla-scroll"><table className="conductor-tabla"><thead><tr><th scope="col">Elementos de operación</th><th scope="col">Estado</th></tr></thead><tbody>{seccion.items.map((item) => <tr key={item.id}><th scope="row">{item.label}</th><td><select required aria-label={`Estado ${item.numero}: ${item.label}`} value={revision.estados?.[item.id] || ''} onChange={(event) => actualizar('estados', item.id, event.target.value)}><option value="">Selecciona</option><option value="C">C - Cumple</option><option value="NC">NC - No cumple</option>{formato.permiteNA && <option value="NA">No aplica</option>}</select></td></tr>)}</tbody></table></div></fieldset>)}
       <div className="gestion-grid"><label className="gestion-columna-completa"><span>Observaciones{Object.values(revision.estados || {}).includes('NC') || Object.values(revision.documentos || {}).includes('NO') ? ' y conclusión de la novedad *' : ''}</span><textarea maxLength={10000} value={revision.observaciones || ''} required={Object.values(revision.estados || {}).includes('NC') || Object.values(revision.documentos || {}).includes('NO')} onChange={(event) => onCambiar({ ...revision, observaciones: event.target.value })} /></label></div>
       {formato.id === 'maquina' && <div className="gestion-grid"><label className="gestion-columna-completa"><span>Órdenes de servicio que aplican</span><textarea maxLength={5000} value={revision.ordenes || ''} onChange={(event) => onCambiar({ ...revision, ordenes: event.target.value })} /></label></div>}
