@@ -11,6 +11,11 @@ const crearVehiculo = (id, nombre, grupos) => {
 };
 
 export const vehiculosEstacion = [
+crearVehiculo('movil-04', 'Móvil 04 - Camioneta de estacas', [
+['Cabina', [['Botiquín',1],['Tacos plásticos',2],['Cintas de peligro (una en la guantera)',5],['Llave de rueda tipo L',1],['Bolsa plástica transparente',1],['Cascos',2],['Escoba',1],['Monogafas',1],['Papeles del vehículo','Verificar documentación']]],
+['Parte trasera del vehículo', [['Canastillas',2],['Cartón','Cantidad no especificada']]]
+]),
+
   crearVehiculo('movil-01', 'Móvil 01 - Despliegue rápido', [
     ['Cabina', [
       ['Botiquín', 1], ['Linterna', 1], ['Guía GRE', 1], ['Paleta de pare y siga', 1],
