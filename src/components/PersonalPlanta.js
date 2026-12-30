@@ -41,6 +41,33 @@ export default function PersonalPlanta() {
     return seleccion.elementos.length > 0 && seleccion.elementos.every((item) => Boolean(respuestas[`${categoria}:${item.id}`]?.estado));
   }
   const seleccionada = categoriasEstacion.find((item) => item.id === categoria);
+  const [cargandoFotos, setCargandoFotos] = useState(false);
+  const agregarFotos = async (event) => {
+    const archivos = Array.from(event.target.files || []); event.target.value = '';
+    setCargandoFotos(true);
+    try {
+      const fotos = [];
+      for (const archivo of archivos) {
+        if (!['image/jpeg','image/png','image/webp'].includes(archivo.type) || archivo.size > 15*1024*1024) throw new Error('Usa JPG, PNG o WebP de máximo 15 MB.');
+        const datos = await new Promise((resolve,reject) => {
+          const reader = new FileReader(); reader.onerror = reject;
+          reader.onload = () => {
+            const img = new Image(); img.onerror = reject;
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              const escala = Math.min(1,1600/Math.max(img.width,img.height));
+              canvas.width = Math.round(img.width*escala); canvas.height = Math.round(img.height*escala);
+              const ctx = canvas.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0,0,canvas.width,canvas.height); ctx.drawImage(img,0,0,canvas.width,canvas.height);
+              resolve(canvas.toDataURL('image/jpeg',0.85));
+            }; img.src = reader.result;
+          }; reader.readAsDataURL(archivo);
+        }); fotos.push({datos,descripcion:''});
+      }
+      setEmergencia(prev => ({...prev,fotos:[...(prev.fotos || []),...fotos]}));
+      setMensaje('');
+    } catch(error) { setMensaje(error.message || 'No se pudieron cargar las fotografías.'); }
+    finally { setCargandoFotos(false); }
+  };
   const actualizarCabecera = ({ target }) => setCabecera((prev) => ({ ...prev, [target.name]: target.value }));
   const responder = (id, campo, valor) => setRespuestas((prev) => ({ ...prev, [id]: { ...prev[id], [campo]: valor } }));
   const descargar = async (event) => {
@@ -116,8 +143,14 @@ export default function PersonalPlanta() {
         <span>{campo.nombre}{campo.requerido ? ' *' : ''}</span>
         {campo.tipo === 'textarea' ? <textarea required={campo.requerido} value={emergencia[campo.id] || ''} maxLength={10000} onChange={(event) => setEmergencia((prev) => ({ ...prev, [campo.id]: event.target.value }))} />
           : <input type={campo.tipo || 'text'} required={campo.requerido} maxLength={500} value={emergencia[campo.id] || ''} onChange={(event) => setEmergencia((prev) => ({ ...prev, [campo.id]: event.target.value }))} />}
-      </label>)}</div></section>}
-      <section><div className="gestion-botones"><button type="submit" disabled={ocupado || (vista === 'checklist' && !checklistListo) || (vista === 'conductores' && !conductorListo)}>{ocupado ? 'Generando PDF…' : 'Descargar PDF'}</button></div>
+      </label>)}</div>
+<h4>Evidencias fotográficas y constancia de recepción</h4>
+<p>Adjunta fotos de la intervención o del soporte de recepción. Descarga el PDF antes de salir.</p>
+<input type="file" multiple accept="image/jpeg,image/png,image/webp" disabled={cargandoFotos} onChange={agregarFotos} aria-label="Agregar evidencias" />
+{cargandoFotos && <p role="status">Procesando imágenes…</p>}
+{(emergencia.fotos || []).map((foto,i) => <fieldset key={i}><legend>Evidencia {i+1}</legend><img src={foto.datos} alt={`Evidencia ${i+1}`} style={{maxWidth:'100%',maxHeight:220}} /><label>Descripción, fecha y lugar<input required maxLength={500} value={foto.descripcion} onChange={event => setEmergencia(prev => ({...prev,fotos:prev.fotos.map((f,j) => i===j ? {...f,descripcion:event.target.value}:f)}))} /></label><button type="button" onClick={() => setEmergencia(prev => ({...prev,fotos:prev.fotos.filter((_,j) => i!==j)}))}>Quitar evidencia</button></fieldset>)}
+</section>}
+      <section><div className="gestion-botones"><button type="submit" disabled={ocupado || cargandoFotos || (vista === 'checklist' && !checklistListo) || (vista === 'conductores' && !conductorListo)}>{ocupado ? 'Generando PDF…' : 'Descargar PDF'}</button></div>
         {mensaje && <p role="status" className="gestion-alerta">{mensaje}</p>}
       </section>
     </form>}
