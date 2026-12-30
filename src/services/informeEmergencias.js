@@ -29,6 +29,17 @@ export function construirContenidoEmergencia(cabecera, emergencia) {
   return {
     resumen,
     secciones: [
+{ titulo: "Número consecutivo institucional", parrafos: [dato(e.consecutivo)] },
+{ titulo: "Persona o entidad solicitante", parrafos: [dato(e.solicitante)] },
+{ titulo: "Medio y referencia de la solicitud", parrafos: [dato(e.medioSolicitud)] },
+{ titulo: "Jurisdicción", parrafos: [dato(e.jurisdiccion)] },
+{ titulo: "Kilometraje por vehículo: salida, regreso y recorrido", parrafos: [dato(e.kilometraje)] },
+{ titulo: "Consumo por vehículo: cantidad, unidad y soporte o método de estimación", parrafos: [dato(e.combustible)] },
+{ titulo: "Materiales consumidos: cantidades y unidades", parrafos: [dato(e.materiales)] },
+{ titulo: "Duración del servicio en horas y minutos", parrafos: [dato(e.duracion)] },
+{ titulo: "Justificación de la necesidad y urgencia", parrafos: [dato(e.urgencia)] },
+{ titulo: "Nombre, grado e identificación del jefe de turno", parrafos: [dato(e.jefeTurno)] },
+{ titulo: "Constancia de recepción: autoridad, nombre, cargo, fecha y radicado; o motivo por el que no corresponde", parrafos: [dato(e.constancia)] },
       { titulo: 'Descripción de la emergencia', parrafos: e.descripcion ? e.descripcion.split(/\n\s*\n/) : ['No se registró una descripción de lo ocurrido.'] },
       { titulo: 'Desarrollo de la intervención', parrafos: e.acciones ? [
         'Durante la atención de la emergencia se registraron las siguientes actuaciones:',
@@ -128,6 +139,16 @@ export function dibujarInformeEmergencia(doc, logo, codigo, cabecera, emergencia
   contenido.secciones.forEach((seccion) => {
     tituloSeccion(seccion.titulo);
     seccion.parrafos.forEach((texto) => parrafo(texto));
+  });
+  tituloSeccion('Evidencias fotográficas');
+  if (!(emergencia.fotos || []).length) parrafo('No se adjuntaron fotografías.');
+  (emergencia.fotos || []).forEach((foto,i) => {
+    nuevaPagina(); tituloSeccion(`Evidencia ${i+1}`);
+    parrafo(foto.descripcion || 'Sin descripción registrada');
+    const dimensiones = doc.getImageProperties(foto.datos);
+    const ancho = Math.min(174,(260-y)*dimensiones.width/dimensiones.height);
+    const alto = ancho*dimensiones.height/dimensiones.width;
+    doc.addImage(foto.datos,'JPEG',18,y,ancho,alto); y += alto+6;
   });
   fuente(10);
   const lineasNombre = doc.splitTextToSize(dato(cabecera.responsable), 174).length;
