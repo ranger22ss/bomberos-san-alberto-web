@@ -10,8 +10,19 @@ export const categoriasEstacion = [
 
 // Base editable; se ajustará al formato definitivo suministrado por la estación.
 export const camposEmergencia = [
-  { id: 'fecha', nombre: 'Fecha de la emergencia', tipo: 'date', requerido: true },
-  { id: 'horaAviso', nombre: 'Hora del aviso', tipo: 'time', requerido: true },
+{"id":"consecutivo","nombre":"Número consecutivo institucional","tipo":"textarea","requerido":true},
+{"id":"solicitante","nombre":"Persona o entidad solicitante","tipo":"textarea","requerido":true},
+{"id":"medioSolicitud","nombre":"Medio y referencia de la solicitud","tipo":"textarea","requerido":false},
+{"id":"jurisdiccion","nombre":"Jurisdicción","tipo":"textarea","requerido":true},
+{"id":"kilometraje","nombre":"Kilometraje por vehículo: salida, regreso y recorrido","tipo":"textarea","requerido":false},
+{"id":"combustible","nombre":"Consumo por vehículo: cantidad, unidad y soporte o método de estimación","tipo":"textarea","requerido":false},
+{"id":"materiales","nombre":"Materiales consumidos: cantidades y unidades","tipo":"textarea","requerido":false},
+{"id":"duracion","nombre":"Duración del servicio en horas y minutos","tipo":"textarea","requerido":false},
+{"id":"urgencia","nombre":"Justificación de la necesidad y urgencia","tipo":"textarea","requerido":true},
+{"id":"jefeTurno","nombre":"Nombre, grado e identificación del jefe de turno","tipo":"textarea","requerido":true},
+{"id":"constancia","nombre":"Constancia de recepción: autoridad, nombre, cargo, fecha y radicado; o motivo por el que no corresponde","tipo":"textarea","requerido":false},
+  { id: 'fecha', nombre: 'Fecha de recepción de la emergencia', tipo: 'date', requerido: true },
+  { id: 'horaAviso', nombre: 'Hora de recepción de la emergencia', tipo: 'time', requerido: true },
   { id: 'horaSalida', nombre: 'Hora de salida', tipo: 'time' },
   { id: 'horaLlegada', nombre: 'Hora de llegada', tipo: 'time' },
   { id: 'fechaRegreso', nombre: 'Fecha de regreso', tipo: 'date' },
